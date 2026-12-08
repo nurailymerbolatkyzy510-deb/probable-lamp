@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT WORLD — КОМПЬЮТЕР ӘЛЕМІ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #060918;
+      --bg-secondary: #0d132b;
+      --card-bg: rgba(17, 25, 54, 0.72);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --neon-cyan: #00f5d4;
+      --neon-purple: #9b5de5;
+      --neon-blue: #3b82f6;
+      --border-glow: rgba(0, 245, 212, 0.25);
+    }
+    body.light-mode {
+      --bg-primary: #f0f4f8;
+      --bg-secondary: #e2e8f0;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --neon-cyan: #0284c7;
+      --neon-purple: #7c3aed;
+      --neon-blue: #2563eb;
+      --border-glow: rgba(2, 132, 199, 0.28);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    .font-cyber { font-family: 'Orbitron', sans-serif; }
+
+    /* Animated Cyber Grid Background */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.4);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 40px -5px rgba(0, 245, 212, 0.2);
+    }
+
+    /* 3D Floating Computer Animation */
+    .perspective-container { perspective: 1200px; }
+    .cyber-pc-3d {
+      transform-style: preserve-3d;
+      animation: float3D 6s ease-in-out infinite;
+    }
+    @keyframes float3D {
+      0%, 100% { transform: rotateY(-10deg) rotateX(6deg) translateY(0px); }
+      50% { transform: rotateY(10deg) rotateX(-4deg) translateY(-16px); }
+    }
+
+    .neon-text {
+      background: linear-gradient(90deg, #00f5d4, #3b82f6, #9b5de5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .neon-btn {
+      background: linear-gradient(135deg, #00f5d4 0%, #3b82f6 50%, #9b5de5 100%);
+      color: #050814;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+      transition: all 0.3s ease;
+    }
+    .neon-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 32px rgba(0, 245, 212, 0.75);
+    }
+
+    /* Section Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Data Flow Pulse Animation */
+    @keyframes flowPacket {
+      0% { left: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { left: 96%; opacity: 0; }
+    }
+    .packet-dot {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #00f5d4;
+      box-shadow: 0 0 14px #00f5d4, 0 0 28px #3b82f6;
+      animation: flowPacket 3s linear infinite;
+    }
+
+    /* Floating Robot Pulse */
+    @keyframes botBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .bot-float { animation: botBob 3s ease-in-out infinite; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #060918; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#00f5d4, #9b5de5); border-radius: 99px; }
+
+    /* Print Certificate */
+    @media print {
+      body * { visibility: hidden; }
+      #certificate-printable, #certificate-printable * { visibility: visible; }
+      #certificate-printable { position: fixed; inset: 0; margin: auto; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="sticky top-0 z-40 border-b border-cyan-500/20 backdrop-blur-xl bg-slate-950/75 text-slate-100">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <a href="#hero" class="flex items-center gap-2.5 group">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center font-cyber font-black text-slate-950 text-lg shadow-lg shadow-cyan-500/30 group-hover:rotate-12 transition">
+        IT
+      </div>
+      <div>
+        <span class="font-cyber font-bold text-base sm:text-lg tracking-wider text-cyan-300 block leading-none">IT WORLD</span>
+        <span class="text-[11px] text-slate-400 tracking-widest uppercase">Компьютер әлемі</span>
+      </div>
+    </a>
+
+    <!-- Nav Links -->
+    <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+      <a href="#lessons" class="hover:text-cyan-400 transition">📚 Сабақтар</a>
+      <a href="#dataflow" class="hover:text-cyan-400 transition">⚡ Ақпарат жолы</a>
+      <a href="#games" class="hover:text-cyan-400 transition">🎮 Ойындар (8)</a>
+      <a href="#quiz" class="hover:text-cyan-400 transition">📝 Тест (15)</a>
+      <a href="#qr-section" class="hover:text-cyan-400 transition">📱 QR-код</a>
+      <a href="#certificate-section" class="hover:text-cyan-400 transition">🏆 Сертификат</a>
+    </nav>
+
+    <!-- User Stats & Controls -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs sm:text-sm">
+        <span class="text-amber-400 font-bold">⭐ <span id="nav-points">0</span> ұпай</span>
+        <span class="text-slate-600">|</span>
+        <span id="nav-rank" class="text-cyan-300 font-semibold">IT бастаушы</span>
+      </div>
+
+      <button id="sound-toggle" onclick="toggleSound()" title="Дыбыстық эффектілер" class="p-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-cyan-300 transition">
+        🔊
+      </button>
+      <button id="music-toggle" onclick="toggleMusic()" title="Фондық музыка" class="p-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-purple-400 text-purple-300 transition">
+        🎵
+      </button>
+      <button id="theme-toggle" onclick="toggleTheme()" title="Қараңғы / Ашық режим" class="p-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-amber-400 text-amber-300 transition">
+        🌙
+      </button>
+    </div>
+  </div>
+
+  <!-- Global Progress Bar -->
+  <div class="w-full h-1.5 bg-slate-900">
+    <div id="global-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 transition-all duration-500" style="width: 5%"></div>
+  </div>
+</header>
+
+<!-- 1. HERO SECTION -->
+<section id="hero" class="relative pt-10 pb-20 lg:py-24 px-4 overflow-hidden">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+    <!-- Left Content -->
+    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+        Интерактивті виртуалды IT зертхана • 2026
+      </div>
+
+      <h1 class="font-cyber text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+        <span class="neon-text">IT WORLD</span> — КОМПЬЮТЕР ӘЛЕМІНЕ ҚОШ КЕЛДІҢ!
+      </h1>
+
+      <p class="text-lg sm:text-2xl font-medium opacity-90 max-w-2xl mx-auto lg:mx-0">
+        Ақпаратты енгізу және шығару құрылғыларын бірге үйренейік!
+      </p>
+
+      <p class="text-sm sm:text-base opacity-75 max-w-xl mx-auto lg:mx-0">
+        Бұл жай ғана оқулық емес — 3D құрылғыларды зерттеп, 8 түрлі IT ойын ойнап, 15 сұрақтық тест тапсырып, «IT BOT» жасанды интеллектімен сөйлесетін интерактивті әлем.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+        <a href="#lessons" onclick="playClick()" class="neon-btn px-7 py-4 rounded-2xl text-base flex items-center gap-2">
+          🚀 Сабақты бастау
+        </a>
+        <a href="#games" onclick="playClick()" class="px-7 py-4 rounded-2xl font-bold border border-purple-500/50 bg-purple-600/20 hover:bg-purple-600/35 text-purple-200 transition flex items-center gap-2">
+          🎮 Ойындарға өту
+        </a>
+        <button onclick="toggleBot(true); playClick()" class="px-7 py-4 rounded-2xl font-bold border border-cyan-400/50 bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-200 transition flex items-center gap-2">
+          🤖 AI көмекшіден сұрау
+        </button>
+      </div>
+
+      <!-- Daily Fact & Quick QR Preview -->
+      <div class="grid sm:grid-cols-2 gap-4 pt-4 text-left">
+        <div class="glass-card p-4 rounded-2xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-1">💡 Күннің IT фактісі</div>
+          <p id="daily-fact-text" class="text-xs sm:text-sm opacity-85 leading-relaxed">
+            Алғашқы компьютерлік тінтуір 1964 жылы Дуглас Энгельбартпен ағаштан жасалған және оның тек бір батырмасы болған!
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-2xl flex items-center gap-3">
+          <div id="hero-qr-mini" class="bg-white p-1.5 rounded-lg shrink-0"></div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-400">📱 Сайтқа жылдам кіру</div>
+            <p class="text-xs opacity-80 mt-0.5">Телефон камерасымен сканерлеп, сабақты мобильді нұсқада ашыңыз.</p>
+            <a href="#qr-section" class="text-xs text-cyan-400 underline font-semibold mt-1 inline-block">QR-кодты үлкейту →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right 3D Animated Computer Illustration -->
+    <div class="lg:col-span-5 perspective-container flex justify-center">
+      <div class="cyber-pc-3d relative w-full max-w-md">
+        <!-- Ambient Glow -->
+        <div class="absolute -inset-6 bg-gradient-to-r from-cyan-500/30 via-blue-600/30 to-purple-600/30 rounded-full blur-3xl"></div>
+
+        <!-- Detailed 3D-style SVG Workstation -->
+        <svg viewBox="0 0 500 430" class="w-full h-auto relative z-10 drop-shadow-[0_20px_40px_rgba(0,245,212,0.3)]">
+          <defs>
+            <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="50%" stop-color="#1e1b4b"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </linearGradient>
+            <linearGradient id="neonBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00f5d4"/>
+              <stop offset="50%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#9b5de5"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Floating Holo Rings -->
+          <ellipse cx="250" cy="395" rx="190" ry="22" fill="none" stroke="url(#neonBorder)" stroke-width="2" stroke-dasharray="10 6" opacity="0.6"/>
+          <ellipse cx="250" cy="395" rx="140" ry="14" fill="rgba(0,245,212,0.08)"/>
+
+          <!-- System Unit Tower (Right) -->
+          <rect x="375" y="135" width="85" height="190" rx="12" fill="#0f172a" stroke="url(#neonBorder)" stroke-width="2.5"/>
+          <line x1="392" y1="160" x2="442" y2="160" stroke="#00f5d4" stroke-width="3" stroke-linecap="round"/>
+          <line x1="392" y1="175" x2="442" y2="175" stroke="#9b5de5" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="417" cy="235" r="22" fill="none" stroke="#00f5d4" stroke-width="2.5" stroke-dasharray="18 6"/>
+          <circle cx="417" cy="235" r="10" fill="#3b82f6" opacity="0.7"/>
+          <circle cx="417" cy="295" r="6" fill="#00f5d4"/>
+
+          <!-- Monitor Stand -->
+          <path d="M195 275 L225 275 L235 325 L185 325 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="150" y="322" width="120" height="12" rx="6" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/>
+
+          <!-- Monitor Frame -->
+          <rect x="55" y="65" width="310" height="212" rx="18" fill="#090e24" stroke="url(#neonBorder)" stroke-width="4"/>
+          <rect x="70" y="80" width="280" height="175" rx="10" fill="url(#screenGrad)"/>
+
+          <!-- Screen UI Elements -->
+          <circle cx="88" cy="95" r="4" fill="#ef4444"/>
+          <circle cx="102" cy="95" r="4" fill="#f59e0b"/>
+          <circle cx="116" cy="95" r="4" fill="#10b981"/>
+
+          <!-- Animated Code & I/O Visualization inside Monitor -->
+          <rect x="88" y="112" width="110" height="55" rx="8" fill="rgba(0,245,212,0.12)" stroke="#00f5d4" stroke-width="1.5"/>
+          <text x="100" y="134" fill="#00f5d4" font-size="11" font-family="monospace" font-weight="bold">INPUT [ЕНГІЗУ]</text>
+          <text x="100" y="152" fill="#cbd5e1" font-size="10" font-family="monospace">⌨️ 🖱️ 🎤 📷</text>
+
+          <rect x="222" y="112" width="110" height="55" rx="8" fill="rgba(155,93,229,0.15)" stroke="#9b5de5" stroke-width="1.5"/>
+          <text x="232" y="134" fill="#d8b4fe" font-size="11" font-family="monospace" font-weight="bold">OUTPUT [ШЫҒАРУ]</text>
+          <text x="232" y="152" fill="#cbd5e1" font-size="10" font-family="monospace">🖥️ 🖨️ 🔊 📽️</text>
+
+          <!-- CPU Core in Center of Screen -->
+          <rect x="165" y="182" width="90" height="54" rx="8" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="2"/>
+          <text x="184" y="206" fill="#93c5fd" font-size="11" font-family="Orbitron" font-weight="bold">CPU CORE</text>
+          <text x="178" y="223" fill="#00f5d4" font-size="9" font-family="monospace">01001001 01010100</text>
+
+          <!-- Keyboard (Bottom Left) -->
+          <polygon points="75,352 295,352 315,382 55,382" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/>
+          <line x1="85" y1="362" x2="285" y2="362" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 5"/>
+          <line x1="78" y1="372" x2="292" y2="372" stroke="#9b5de5" stroke-width="2" stroke-dasharray="14 6"/>
+
+          <!-- Mouse (Bottom Right) -->
+          <rect x="335" y="348" width="34" height="46" rx="17" fill="#0f172a" stroke="#9b5de5" stroke-width="2"/>
+          <line x1="352" y1="352" x2="352" y2="368" stroke="#00f5d4" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Floating Badges -->
+          <g transform="translate(20, 35)">
+            <rect width="92" height="32" rx="10" fill="#0f172a" stroke="#00f5d4" stroke-width="1.5"/>
+            <text x="14" y="21" fill="#00f5d4" font-size="12" font-weight="bold">⚡ 3D LAB</text>
+          </g>
+          <g transform="translate(360, 45)">
+            <rect width="108" height="32" rx="10" fill="#0f172a" stroke="#9b5de5" stroke-width="1.5"/>
+            <text x="14" y="21" fill="#e9d5ff" font-size="12" font-weight="bold">🤖 AI IT BOT</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS & GAMIFICATION BAR -->
+<section class="max-w-7xl mx-auto px-4 mb-16 reveal">
+  <div class="glass-card rounded-3xl p-6 sm:p-8">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-cyber text-xl sm:text-2xl font-bold text-cyan-300 flex items-center gap-2">
+          🏅 СЕНІҢ ЖЕТІСТІКТЕРІҢ МЕН ДЕҢГЕЙІҢ
+        </h2>
+        <p class="text-sm opacity-75 mt-1">Сабақтарды оқып, ойындар мен тестті орындап жұлдызшалар жина!</p>
+      </div>
+
+      <div class="flex flex-wrap gap-3" id="badges-container">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <div class="flex justify-between text-xs sm:text-sm font-semibold mb-2">
+        <span>Оқу прогресі: <span id="progress-percent" class="text-cyan-400">0%</span></span>
+        <span>Атағың: <span id="rank-title-full" class="text-purple-400 font-bold">IT бастаушы (0–149 ұпай)</span></span>
+      </div>
+      <div class="w-full h-3 bg-slate-900/90 rounded-full overflow-hidden border border-slate-700">
+        <div id="main-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FULL LESSON SECTION (ALL 6 TOPICS) -->
+<section id="lessons" class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+  <div class="text-center max-w-3xl mx-auto space-y-3 reveal">
+    <span class="px-4 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-xs font-bold uppercase tracking-widest">
+      Толық теориялық курс • 6 бөлім
+    </span>
+    <h2 class="font-cyber text-3xl sm:text-4xl font-black">
+      АҚПАРАТТЫ <span class="neon-text">ЕНГІЗУ ЖӘНЕ ШЫҒАРУ</span> ҚҰРЫЛҒЫЛАРЫ
+    </h2>
+    <p class="text-sm sm:text-base opacity-80">
+      Әр құрылғының карточкасын басып, оның жұмыс істеу принципін, өмірдегі мысалдарын және қызықты фактілерін зертте.
+    </p>
+  </div>
+
+  <!-- TOPIC 1: WHAT IS INFORMATION? -->
+  <div class="glass-card rounded-3xl p-6 sm:p-10 reveal" id="topic-1">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/60 pb-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">1-тақырып</span>
+        <h3 class="font-cyber text-2xl sm:text-3xl font-bold mt-1">Ақпарат дегеніміз не?</h3>
+      </div>
+      <button onclick="markTopicDone('t1', 25)" id="btn-t1" class="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-bold hover:bg-cyan-500/30 transition">
+        ✅ Тақырыпты меңгердім (+25 ұпай)
+      </button>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="p-5 rounded-2xl bg-slate-900/60 border border-cyan-500/20 space-y-2">
+        <div class="text-2xl">🧠</div>
+        <h4 class="font-bold text-lg text-cyan-300">Ақпарат ұғымы</h4>
+        <p class="text-sm opacity-85 leading-relaxed">
+          <strong>Ақпарат</strong> (латынша <em>informatio</em> — түсіндіру, баяндау) — қоршаған орта, құбылыстар мен нысандар туралы біз қабылдайтын мәліметтер мен білімдер жиынтығы. Компьютер барлық ақпаратты <strong>0 және 1</strong> (екілік код) түрінде өңдейді.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/60 border border-purple-500/20 space-y-2">
+        <div class="text-2xl">📊</div>
+        <h4 class="font-bold text-lg text-purple-300">Ақпарат түрлері</h4>
+        <ul class="text-sm opacity-85 space-y-1.5">
+          <li>• <strong>Мәтіндік:</strong> кітаптар, хаттар, хабарламалар.</li>
+          <li>• <strong>Сандық:</strong> бағалар, уақыт, есептер, бағамдар.</li>
+          <li>• <strong>Графикалық:</strong> суреттер, сызбалар, фотосуреттер.</li>
+          <li>• <strong>Дыбыстық:</strong> әуен, сөйлеу, табиғат дыбыстары.</li>
+          <li>• <strong>Бейнеақпарат:</strong> фильмдер, бейнебаяндар, анимация.</li>
+        </ul>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/60 border border-blue-500/20 space-y-2">
+        <div class="text-2xl">⚙️</div>
+        <h4 class="font-bold text-lg text-blue-300">Қабылдау және өңдеу</h4>
+        <p class="text-sm opacity-85 leading-relaxed">
+          Адам ақпаратты 5 сезім мүшесі арқылы (көз, құлақ, мұрын, тіл, тері) қабылдап, миымен өңдейді. Ал компьютер ақпаратты <strong>енгізу құрылғылары</strong> арқылы қабылдап, <strong>процессорда (CPU)</strong> өңдеп, <strong>шығару құрылғылары</strong> арқылы адамға түсінікті түрде көрсетеді.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 2: INPUT DEVICES (9 DEVICES) -->
+  <div class="space-y-6 reveal" id="topic-2">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">2-тақырып • 9 құрылғы</span>
+        <h3 class="font-cyber text-2xl sm:text-3xl font-bold mt-1">Ақпаратты енгізу құрылғылары (Input Devices)</h3>
+        <p class="text-sm opacity-80 mt-1">Адамнан немесе сыртқы ортадан ақпаратты компьютердің жадына енгізуге арналған құрылғылар.</p>
+      </div>
+      <button onclick="markTopicDone('t2', 40)" id="btn-t2" class="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-bold hover:bg-cyan-500/30 transition">
+        ✅ Енгізу құрылғыларын оқыдым (+40 ұпай)
+      </button>
+    </div>
+
+    <div id="input-devices-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JS with rich SVG illustrations & full details -->
+    </div>
+  </div>
+
+  <!-- TOPIC 3: OUTPUT DEVICES (6 DEVICES) -->
+  <div class="space-y-6 reveal" id="topic-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-400">3-тақырып • 6 құрылғы</span>
+        <h3 class="font-cyber text-2xl sm:text-3xl font-bold mt-1">Ақпаратты шығару құрылғылары (Output Devices)</h3>
+        <p class="text-sm opacity-80 mt-1">Компьютер өңдеген ақпаратты адамға көру, есту немесе қағазға басу түрінде жеткізетін құрылғылар.</p>
+      </div>
+      <button onclick="markTopicDone('t3', 40)" id="btn-t3" class="px-4 py-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 text-xs sm:text-sm font-bold hover:bg-purple-500/30 transition">
+        ✅ Шығару құрылғыларын оқыдым (+40 ұпай)
+      </button>
+    </div>
+
+    <div id="output-devices-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- TOPIC 4: COMPARISON TABLE & INTERACTIVE EXAMPLES -->
+  <div class="glass-card rounded-3xl p-6 sm:p-10 reveal" id="topic-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">4-тақырып</span>
+        <h3 class="font-cyber text-2xl sm:text-3xl font-bold mt-1">Енгізу және шығару құрылғыларының айырмашылығы</h3>
+      </div>
+      <button onclick="markTopicDone('t4', 25)" id="btn-t4" class="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-bold hover:bg-cyan-500/30 transition">
+        ✅ Салыстыруды меңгердім (+25 ұпай)
+      </button>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-700/70">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-gradient-to-r from-cyan-950 to-purple-950 text-cyan-300">
+            <th class="p-4 border-b border-slate-700">Салыстыру критерийі</th>
+            <th class="p-4 border-b border-slate-700">📥 Енгізу құрылғылары (Input)</th>
+            <th class="p-4 border-b border-slate-700">📤 Шығару құрылғылары (Output)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 bg-slate-950/40">
+          <tr>
+            <td class="p-4 font-bold text-cyan-200">Негізгі қызметі</td>
+            <td class="p-4">Ақпаратты адамнан компьютерге жібереді.</td>
+            <td class="p-4">Өңделген ақпаратты компьютерден адамға көрсетеді.</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold text-cyan-200">Ақпарат ағынының бағыты</td>
+            <td class="p-4">Сыртқы орта ➔ Процессор (CPU)</td>
+            <td class="p-4">Процессор (CPU) ➔ Сыртқы орта</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold text-cyan-200">Сигналды түрлендіру</td>
+            <td class="p-4">Адам әрекетін (басу, дыбыс, жарық) екілік кодқа (0, 1) айналдырады.</td>
+            <td class="p-4">Екілік кодты (0, 1) кескінге, дыбысқа немесе қағаз мәтініне айналдырады.</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold text-cyan-200">Мысалдар</td>
+            <td class="p-4">Пернетақта, тінтуір, микрофон, сканер, веб-камера, джойстик.</td>
+            <td class="p-4">Монитор, принтер, колонка, құлаққап, проектор, плоттер.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Interactive Example Simulator -->
+    <div class="mt-8 p-5 rounded-2xl bg-slate-900/70 border border-purple-500/30">
+      <h4 class="font-bold text-base sm:text-lg text-purple-300 mb-3">🎛️ Интерактивті мысал: Жағдайды таңда да, қандай құрылғы жұмыс істейтінін көр!</h4>
+      <div class="flex flex-wrap gap-2 mb-4">
+        <button onclick="showScenario('essay')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyan-600/30 border border-cyan-500/30 text-xs sm:text-sm font-semibold transition">📝 Реферат жазу және басып шығару</button>
+        <button onclick="showScenario('video')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyan-600/30 border border-cyan-500/30 text-xs sm:text-sm font-semibold transition">📹 Досыңмен бейнеқоңырау</button>
+        <button onclick="showScenario('shop')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyan-600/30 border border-cyan-500/30 text-xs sm:text-sm font-semibold transition">🛒 Дүкенде тауар сатып алу</button>
+        <button onclick="showScenario('game')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyan-600/30 border border-cyan-500/30 text-xs sm:text-sm font-semibold transition">🎮 3D ойын ойнау</button>
+      </div>
+      <div id="scenario-output" class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-sm leading-relaxed">
+        Жоғарыдағы батырмалардың бірін басып, енгізу және шығару құрылғыларының бірлескен жұмысын көріңіз!
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 5: ANIMATED DATA PATHWAY IN COMPUTER -->
+  <div id="dataflow" class="glass-card rounded-3xl p-6 sm:p-10 reveal">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">5-тақырып • Анимациялық схема</span>
+        <h3 class="font-cyber text-2xl sm:text-3xl font-bold mt-1">Ақпараттың компьютерде өту жолы</h3>
+      </div>
+      <button onclick="triggerDataSimulation(); markTopicDone('t5', 30)" class="neon-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm">
+        ⚡ Сигналды іске қосу (+30 ұпай)
+      </button>
+    </div>
+
+    <p class="text-sm opacity-80 mb-8">
+      Мысалы, сен пернетақтада <strong>«А»</strong> әрпін бастың. Ол экранға шыққанға дейін компьютер ішінде мына 4 кезеңнен өтеді:
+    </p>
+
+    <!-- Animated Pipeline -->
+    <div class="relative grid md:grid-cols-4 gap-4 items-stretch">
+      <div class="p-5 rounded-2xl bg-cyan-950/40 border-2 border-cyan-400/50 relative z-10 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-full bg-cyan-400/20 flex items-center justify-center text-2xl">⌨️</div>
+        <div class="text-xs font-bold text-cyan-400">1-КЕЗЕҢ: ЕНГІЗУ</div>
+        <h4 class="font-bold">Енгізу құрылғысы</h4>
+        <p class="text-xs opacity-80">Пернетақта басылған пернені электр сигналына айналдырады.</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-blue-950/40 border-2 border-blue-400/50 relative z-10 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-full bg-blue-400/20 flex items-center justify-center text-2xl">🧠</div>
+        <div class="text-xs font-bold text-blue-400">2-КЕЗЕҢ: ӨҢДЕУ</div>
+        <h4 class="font-bold">Процессор (CPU)</h4>
+        <p class="text-xs opacity-80">Сигналды екілік кодпен (01000001) өңдеп, қай әріп екенін анықтайды.</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-indigo-950/40 border-2 border-indigo-400/50 relative z-10 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-full bg-indigo-400/20 flex items-center justify-center text-2xl">💾</div>
+        <div class="text-xs font-bold text-indigo-400">3-КЕЗЕҢ: САҚТАУ</div>
+        <h4 class="font-bold">Жедел жад (RAM)</h4>
+        <p class="text-xs opacity-80">Деректі уақытша сақтап, бейнекартаға (GPU) бағыттайды.</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-purple-950/40 border-2 border-purple-400/50 relative z-10 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-full bg-purple-400/20 flex items-center justify-center text-2xl">🖥️</div>
+        <div class="text-xs font-bold text-purple-400">4-КЕЗЕҢ: ШЫҒАРУ</div>
+        <h4 class="font-bold">Шығару құрылғысы</h4>
+        <p class="text-xs opacity-80">Монитор пиксельдерді жағып, экранда «А» әрпін көрсетеді!</p>
+      </div>
+    </div>
+
+    <!-- Animated Signal Track -->
+    <div class="mt-6 relative h-8 rounded-full bg-slate-900 border border-cyan-500/30 overflow-hidden flex items-center px-4">
+      <div class="w-full h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 rounded-full relative">
+        <div class="packet-dot"></div>
+        <div class="packet-dot" style="animation-delay: 1.5s;"></div>
+      </div>
+    </div>
+    <div id="flow-status" class="text-center text-xs text-cyan-300 mt-2 font-mono">
+      Статус: Деректер ағыны нақты уақытта үздіксіз жұмыс істеп тұр (0.001 сек)
+    </div>
+  </div>
+
+  <!-- TOPIC 6: EVERYDAY LIFE APPLICATIONS -->
+  <div class="glass-card rounded-3xl p-6 sm:p-10 reveal" id="topic-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-400">6-тақырып</span>
+        <h3 class="font-cyber text-2xl sm:text-3xl font-bold mt-1">Құрылғылардың күнделікті өмірде қолданылуы</h3>
+      </div>
+      <button onclick="markTopicDone('t6', 25)" id="btn-t6" class="px-4 py-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 text-xs sm:text-sm font-bold hover:bg-purple-500/30 transition">
+        ✅ Бөлімді аяқтадым (+25 ұпай)
+      </button>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="p-5 rounded-2xl bg-slate-900/65 border border-cyan-500/20 space-y-2">
+        <div class="text-3xl">🏫</div>
+        <h4 class="font-bold text-cyan-300">Мектепте</h4>
+        <p class="text-xs opacity-85 leading-relaxed">
+          <strong>Интерактивті тақта (сенсорлық экран)</strong>, <strong>проектор</strong> сабақ түсіндіруге, <strong>принтер</strong> бақылау жұмыстарын басуға, <strong>веб-камера</strong> онлайн олимпиадаларға қатысуға көмектеседі.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/65 border border-purple-500/20 space-y-2">
+        <div class="text-3xl">🏠</div>
+        <h4 class="font-bold text-purple-300">Үйде</h4>
+        <p class="text-xs opacity-85 leading-relaxed">
+          <strong>Пернетақта мен тінтуір</strong> үй тапсырмасын орындауға, <strong>құлаққап пен колонка</strong> музыка тыңдауға, <strong>джойстик</strong> ойын ойнауға қолданылады.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/65 border border-blue-500/20 space-y-2">
+        <div class="text-3xl">🏢</div>
+        <h4 class="font-bold text-blue-300">Кеңседе</h4>
+        <p class="text-xs opacity-85 leading-relaxed">
+          <strong>Сканер</strong> құжаттарды цифрландыруға, <strong>плоттер</strong> үлкен сызбалар мен баннерлерді шығаруға, <strong>микрофон</strong> онлайн жиналыстарға қолданылады.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/65 border border-emerald-500/20 space-y-2">
+        <div class="text-3xl">🏥</div>
+        <h4 class="font-bold text-emerald-300">Ауруханада</h4>
+        <p class="text-xs opacity-85 leading-relaxed">
+          УДЗ (УЗИ) және МРТ аппараттарының <strong>сенсорлары</strong> ағзадан дерек енгізіп, <strong>мониторға</strong> кескін шығарады, ал <strong>принтер</strong> талдау нәтижесін басып береді.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/65 border border-amber-500/20 space-y-2">
+        <div class="text-3xl">🛍️</div>
+        <h4 class="font-bold text-amber-300">Дүкенде</h4>
+        <p class="text-xs opacity-85 leading-relaxed">
+          <strong>Штрих-код сканері</strong> тауардың кодын оқиды, <strong>сенсорлық касса экраны</strong> бағаны көрсетеді, ал <strong>чек принтері</strong> түбіртек шығарады.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. INTERACTIVE GAMES SECTION (ALL 8 GAMES) -->
+<section id="games" class="max-w-7xl mx-auto px-4 py-16 reveal">
+  <div class="text-center max-w-3xl mx-auto space-y-3 mb-10">
+    <span class="px-4 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-widest">
+      Ойын арқылы үйрен • 8 интерактивті ойын
+    </span>
+    <h2 class="font-cyber text-3xl sm:text-4xl font-black">
+      IT <span class="neon-text">ОЙЫН АРЕНАСЫ</span>
+    </h2>
+    <p class="text-sm sm:text-base opacity-80">
+      8 түрлі мини-ойынды ойнап, ұпай жина және өзіңнің IT шеберлігіңді дәлелде!
+    </p>
+  </div>
+
+  <!-- Game Selector Tabs -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-8" id="game-tabs">
+    <button onclick="selectGame(1)" class="game-tab-btn active p-3 rounded-2xl border border-cyan-400 bg-cyan-500/20 text-xs font-bold text-center transition" data-game="1">
+      1️⃣ Құрылғыны тап
+    </button>
+    <button onclick="selectGame(2)" class="game-tab-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-cyan-400 text-xs font-bold text-center transition" data-game="2">
+      2️⃣ Қай топқа жатады?
+    </button>
+    <button onclick="selectGame(3)" class="game-tab-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-cyan-400 text-xs font-bold text-center transition" data-game="3">
+      3️⃣ Сәйкестендір
+    </button>
+    <button onclick="selectGame(4)" class="game-tab-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-cyan-400 text-xs font-bold text-center transition" data-game="4">
+      4️⃣ Құпия құрылғы
+    </button>
+    <button onclick="selectGame(5)" class="game-tab-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-cyan-400 text-xs font-bold text-center transition" data-game="5">
+      5️⃣ Жылдам жауап
+    </button>
+    <button onclick="selectGame(6)" class="game-tab-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-cyan-400 text-xs font-bold text-center transition" data-game="6">
+      6️⃣ Қате тап
+    </button>
+    <button onclick="selectGame(7)" class="game-tab-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-cyan-400 text-xs font-bold text-center transition" data-game="7">
+      7️⃣ Компьютерді құрастыр
+    </button>
+    <button onclick="selectGame(8)" class="game-tab-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-cyan-400 text-xs font-bold text-center transition" data-game="8">
+      8️⃣ IT миллионер
+    </button>
+  </div>
+
+  <!-- Game Arena Container -->
+  <div id="game-arena" class="glass-card rounded-3xl p-6 sm:p-10 min-h-[380px]">
+    <!-- Rendered dynamically by JS -->
+  </div>
+</section>
+
+<!-- 7. 15-QUESTION FINAL TEST SECTION -->
+<section id="quiz" class="max-w-5xl mx-auto px-4 py-16 reveal">
+  <div class="glass-card rounded-3xl p-6 sm:p-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700/60 pb-5 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Білімді тексеру • 15 сұрақ</span>
+        <h2 class="font-cyber text-2xl sm:text-3xl font-black mt-1">ҚОРЫТЫНДЫ <span class="neon-text">IT ТЕСТ</span></h2>
+      </div>
+      <div class="text-sm font-bold px-4 py-2 rounded-xl bg-slate-900 border border-cyan-500/30">
+        Сұрақ: <span id="quiz-counter" class="text-cyan-400">1 / 15</span>
+      </div>
+    </div>
+
+    <div id="quiz-container">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- 5. REAL DYNAMIC QR-CODE SECTION -->
+<section id="qr-section" class="max-w-5xl mx-auto px-4 py-16 reveal">
+  <div class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-cyan-400/40">
+    <div class="grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase">
+          📱 Тікелей мобильді қолжетімділік
+        </span>
+        <h2 class="font-cyber text-2xl sm:text-3xl font-black">
+          САЙТҚА ТІКЕЛЕЙ КІРУ <span class="neon-text">QR-КОДЫ</span>
+        </h2>
+        <p class="text-sm opacity-85 leading-relaxed">
+          Бұл QR-код дәл осы веб-сайттың ағымдағы нақты интернет мекенжайынан (URL) автоматты түрде жасалды. Телефон камерасын бағыттап сканерлесеңіз, дәл осы «IT WORLD» порталы ашылады.
+        </p>
+
+        <!-- Current Live URL Display -->
+        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-700 flex items-center justify-between gap-2">
+          <code id="live-url-text" class="text-xs text-cyan-300 truncate"></code>
+          <button onclick="copyLiveUrl()" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/40 text-cyan-200 text-xs font-bold shrink-0 transition">
+            📋 Көшіру
+          </button>
+        </div>
+
+        <div id="qr-status-note" class="text-xs text-amber-300 hidden"></div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="openQrModal()" class="px-5 py-3 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400 text-purple-100 text-xs sm:text-sm font-bold transition">
+            🔍 QR-кодты үлкейтіп ашу
+          </button>
+          <button onclick="downloadQrPng()" class="neon-btn px-5 py-3 rounded-xl text-xs sm:text-sm">
+            💾 PNG форматында сақтау
+          </button>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 flex flex-col items-center justify-center">
+        <div class="p-5 bg-white rounded-3xl shadow-[0_0_40px_rgba(0,245,212,0.35)] border-4 border-cyan-400">
+          <div id="main-qrcode"></div>
+        </div>
+        <span class="text-xs opacity-70 mt-3 font-semibold">Камерамен сканерлеп тексеріңіз</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. SUMMARY ("БҮГІН НЕ ҮЙРЕНДІК?") & ANIMATED CERTIFICATE -->
+<section id="certificate-section" class="max-w-6xl mx-auto px-4 py-16 space-y-12 reveal">
+  <!-- What we learned today -->
+  <div class="glass-card rounded-3xl p-6 sm:p-10">
+    <h2 class="font-cyber text-2xl sm:text-3xl font-black text-cyan-300 mb-4">
+      🎓 БҮГІН НЕ ҮЙРЕНДІК?
+    </h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+      <div class="p-4 rounded-2xl bg-slate-900/60 border border-cyan-500/20">
+        <strong class="text-cyan-300 block mb-1">1. Ақпарат табиғаты</strong>
+        Ақпараттың 5 негізгі түрін және компьютердің деректерді екілік кодпен өңдейтінін білдік.
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/60 border border-blue-500/20">
+        <strong class="text-blue-300 block mb-1">2. Енгізу құрылғылары</strong>
+        Пернетақта, тінтуір, микрофон, веб-камера, сканер, джойстик, сенсорлық экран, графикалық планшет, штрих-код сканерін меңгердік.
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/60 border border-purple-500/20">
+        <strong class="text-purple-300 block mb-1">3. Шығару құрылғылары</strong>
+        Монитор, принтер, колонка, құлаққап, проектор және плоттердің қызметі мен айырмашылығын ажыраттық.
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/60 border border-emerald-500/20">
+        <strong class="text-emerald-300 block mb-1">4. Практика және AI</strong>
+        8 ойын мен 15 сұрақтық тестті орындап, «IT BOT» көмекшісімен жұмыс істеуді үйрендік.
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Generator -->
+  <div class="glass-card rounded-3xl p-6 sm:p-10">
+    <div class="text-center max-w-2xl mx-auto space-y-3 mb-8">
+      <span class="px-4 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase">
+        🏆 Ресми марапаттау
+      </span>
+      <h2 class="font-cyber text-2xl sm:text-4xl font-black">
+        АНИМАЦИЯЛЫҚ <span class="neon-text">СЕРТИФИКАТ</span> АЛУ
+      </h2>
+      <p class="text-sm opacity-80">
+        Аты-жөніңізді енгізіңіз. Барлық тапсырмаларды орындап (немесе 150+ ұпай жинап), жеке атаулы сертификатыңызды жүктеп алыңыз!
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto pt-2">
+        <input id="student-name-input" type="text" placeholder="Оқушының аты-жөні (мысалы: Әлихан Нұрланұлы)" class="flex-1 px-4 py-3 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-slate-100 focus:outline-none focus:border-cyan-400 text-sm"/>
+        <button onclick="generateCertificate()" class="neon-btn px-6 py-3 rounded-xl text-sm shrink-0">
+          ✨ Сертификат жасау
+        </button>
+      </div>
+      <p id="cert-requirement-msg" class="text-xs text-amber-300"></p>
+    </div>
+
+    <!-- Certificate Preview Card -->
+    <div id="certificate-printable" class="max-w-3xl mx-auto p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 border-4 border-cyan-400/70 shadow-[0_0_50px_rgba(0,245,212,0.25)] text-center relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-32 h-32 bg-cyan-400/10 rounded-br-full"></div>
+      <div class="absolute bottom-0 right-0 w-32 h-32 bg-purple-500/10 rounded-tl-full"></div>
+
+      <div class="font-cyber text-xs sm:text-sm tracking-[0.3em] text-cyan-400 uppercase">IT WORLD — КОМПЬЮТЕР ӘЛЕМІ</div>
+      <h3 class="font-cyber text-2xl sm:text-4xl font-black text-white mt-2 tracking-wide">СЕРТИФИКАТ</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mt-3">Осы сертификат</p>
+
+      <div id="cert-student-name" class="font-cyber text-2xl sm:text-3xl font-bold text-amber-300 my-4 border-b-2 border-cyan-500/40 inline-block px-8 pb-1">
+        ОҚУШЫ АТЫ-ЖӨНІ
+      </div>
+
+      <p class="text-xs sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
+        «Ақпаратты енгізу және шығару құрылғылары» интерактивті білім беру курсын сәтті аяқтап, барлық практикалық тапсырмалар мен тестілеуден жоғары нәтиже көрсеткені үшін берілді.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-around gap-4 mt-8 pt-6 border-t border-slate-700/70 text-xs text-slate-300">
+        <div>
+          <span class="block text-slate-400">Жинаған ұпайы:</span>
+          <strong id="cert-score" class="text-cyan-300 text-base">0 ұпай</strong>
+        </div>
+        <div>
+          <span class="block text-slate-400">Берілген мәртебе:</span>
+          <strong id="cert-rank" class="text-purple-300 text-base">IT бастаушы</strong>
+        </div>
+        <div>
+          <span class="block text-slate-400">Күні:</span>
+          <strong id="cert-date" class="text-white text-base">2026</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-6">
+      <button onclick="window.print()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/40 text-cyan-300 text-sm font-bold transition">
+        🖨️ Сертификатты басып шығару / PDF сақтау
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-slate-800 py-8 px-4 text-center text-xs opacity-75">
+  <p class="font-cyber text-cyan-400 font-bold text-sm mb-1">IT WORLD — КОМПЬЮТЕР ӘЛЕМІ</p>
+  <p>«Ақпаратты енгізу және шығару құрылғылары» интерактивті білім беру платформасы • 2026</p>
+</footer>
+
+<!-- QR ENLARGE MODAL -->
+<div id="qr-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="glass-card rounded-3xl p-8 max-w-sm w-full text-center space-y-4 relative">
+    <button onclick="closeQrModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white font-bold">✕</button>
+    <h3 class="font-cyber text-lg font-bold text-cyan-300">САЙТТЫҢ QR-КОДЫ</h3>
+    <div class="bg-white p-4 rounded-2xl inline-block mx-auto">
+      <div id="modal-qrcode"></div>
+    </div>
+    <p class="text-xs opacity-80">Телефон камерасымен сканерлеп, сайтты ашыңыз.</p>
+    <button onclick="downloadQrPng()" class="neon-btn w-full py-3 rounded-xl text-sm">💾 PNG сақтау</button>
+  </div>
+</div>
+
+<!-- DEVICE DETAIL MODAL -->
+<div id="device-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl w-full relative max-h-[90vh] overflow-y-auto">
+    <button onclick="closeDeviceModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white font-bold">✕</button>
+    <div id="device-modal-content"></div>
+  </div>
+</div>
+
+<!-- 4. AI ASSISTANT — "IT BOT" FLOATING WIDGET -->
+<div class="fixed bottom-5 right-5 z-50">
+  <!-- Chat Window -->
+  <div id="it-bot-window" class="hidden mb-3 w-[340px] sm:w-[400px] rounded-3xl overflow-hidden border-2 border-cyan-400/60 bg-slate-950/95 backdrop-blur-2xl shadow-[0_0_50px_rgba(0,245,212,0.3)] flex flex-col max-h-[78vh]">
+    <!-- Header -->
+    <div class="p-4 bg-gradient-to-r from-cyan-950 via-blue-950 to-purple-950 border-b border-cyan-500/30 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-full bg-cyan-400/20 border border-cyan-400 flex items-center justify-center text-xl">🤖</div>
+        <div>
+          <div class="font-cyber font-bold text-sm text-cyan-300 flex items-center gap-1.5">
+            IT BOT
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          </div>
+          <div id="bot-mode-label" class="text-[11px] text-slate-300">Жасанды интеллект көмекші</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleApiSettings()" title="API баптауы" class="p-1.5 rounded-lg bg-slate-900/80 text-xs text-cyan-300 hover:bg-slate-800">⚙️</button>
+        <button onclick="toggleBot(false)" class="p-1.5 rounded-lg bg-slate-900/80 text-xs text-slate-300 hover:text-white">✕</button>
+      </div>
+    </div>
+
+    <!-- Optional API Key Config Drawer (Honest Demo vs Real API Mode) -->
+    <div id="bot-api-drawer" class="hidden p-3 bg-slate-900 border-b border-slate-800 text-xs space-y-2">
+      <p class="text-slate-300">
+        Нақты Gemini AI API қосу үшін кілтіңізді енгізіңіз (тек осы сессияда сақталады). Кілтті енгізбесеңіз, <strong>Демо режимі</strong> жұмыс істейді:
+      </p>
+      <div class="flex gap-2">
+        <input id="gemini-api-key-input" type="password" placeholder="AIzaSy..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white"/>
+        <button onclick="saveApiKey()" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold">Қосу</button>
+      </div>
+    </div>
+
+    <!-- Quick Prompt Suggestions -->
+    <div class="p-2.5 bg-slate-900/60 border-b border-slate-800 flex gap-1.5 overflow-x-auto text-[11px]">
+      <button onclick="sendQuickPrompt('Ақпаратты енгізу құрылғысы дегеніміз не?')" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-200 whitespace-nowrap hover:bg-cyan-500/30">Енгізу құрылғысы не?</button>
+      <button onclick="sendQuickPrompt('Принтер мен сканердің айырмашылығы қандай?')" class="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-200 whitespace-nowrap hover:bg-purple-500/30">Принтер vs Сканер</button>
+      <button onclick="sendQuickPrompt('Маған осы тақырып бойынша 3 тест сұрағын құрастырып берші')" class="px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200 whitespace-nowrap hover:bg-blue-500/30">Тест құрастыр</button>
+    </div>
+
+    <!-- Chat History -->
+    <div id="bot-messages" class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm min-h-[250px] max-h-[340px]">
+      <div class="p-3 rounded-2xl rounded-tl-none bg-slate-900 border border-cyan-500/30 text-slate-100 leading-relaxed">
+        Сәлем! Мен <strong>IT BOT</strong> — сенің жеке информатика көмекшіңмін! 🤖✨<br/>
+        Ақпаратты енгізу және шығару құрылғылары туралы кез келген сұрақ қой немесе тест құрастыруды сұра!
+      </div>
+    </div>
+
+    <!-- Input Bar -->
+    <form onsubmit="handleBotSubmit(event)" class="p-3 bg-slate-900 border-t border-slate-800 flex gap-2">
+      <input id="bot-input" type="text" placeholder="Сұрағыңды жаз (мысалы: Монитор не үшін қажет?)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-xs sm:text-sm focus:outline-none focus:border-cyan-400"/>
+      <button type="submit" class="neon-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm">Жіберу</button>
+    </form>
+  </div>
+
+  <!-- Floating Robot Button -->
+  <button onclick="toggleBot()" class="bot-float ml-auto flex items-center gap-3 px-4 py-3 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-bold shadow-[0_0_30px_rgba(0,245,212,0.55)] border-2 border-white/30 hover:scale-105 transition">
+    <span class="text-2xl">🤖</span>
+    <span class="font-cyber text-xs sm:text-sm tracking-wider">IT BOT</span>
+  </button>
+</div>
+
+<script>
+/* ============================================================================
+   1. DATA: ALL 15 DEVICES WITH SVG ILLUSTRATIONS & FULL PEDAGOGICAL CONTENT
+   ============================================================================ */
+const DEVICES = [
+  // INPUT DEVICES (9)
+  {
+    id: 'keyboard',
+    type: 'input',
+    name: 'Пернетақта (Keyboard)',
+    emoji: '⌨️',
+    purpose: 'Компьютерге мәтіндік, сандық ақпараттарды және басқару командаларын енгізуге арналған негізгі құрылғы.',
+    howItWorks: 'Әр перненің астында мембраналық немесе механикалық түйіспе бар. Пернені басқанда электр тізбегі тұйықталып, контроллер компьютерге арнайы сканер-код жібереді.',
+    whereUsed: 'Үйде, мектепте, кеңседе, банктерде, бағдарламалау орталықтарында.',
+    example: 'Оқушы информатика сабағында Word бағдарламасында шығарма теріп отыр.',
+    fact: 'QWERTY пернетақта орналасуы 1873 жылы баспа машинкаларының тетіктері бір-біріне ілініп қалмауы үшін ойлап табылған!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="10" y="18" width="100" height="46" rx="6" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/><g fill="#1e293b" stroke="#38bdf8" stroke-width="1"><rect x="16" y="24" width="10" height="8" rx="1.5"/><rect x="29" y="24" width="10" height="8" rx="1.5"/><rect x="42" y="24" width="10" height="8" rx="1.5"/><rect x="55" y="24" width="10" height="8" rx="1.5"/><rect x="68" y="24" width="10" height="8" rx="1.5"/><rect x="81" y="24" width="10" height="8" rx="1.5"/><rect x="94" y="24" width="10" height="8" rx="1.5"/><rect x="16" y="36" width="14" height="8" rx="1.5"/><rect x="33" y="36" width="10" height="8" rx="1.5"/><rect x="46" y="36" width="10" height="8" rx="1.5"/><rect x="59" y="36" width="10" height="8" rx="1.5"/><rect x="72" y="36" width="10" height="8" rx="1.5"/><rect x="85" y="36" width="19" height="8" rx="1.5"/><rect x="32" y="48" width="56" height="8" rx="2" fill="#00f5d4" fill-opacity="0.25"/></g></svg>`
+  },
+  {
+    id: 'mouse',
+    type: 'input',
+    name: 'Тінтуір (Mouse)',
+    emoji: '🖱️',
+    purpose: 'Экрандағы меңзерді (курсорды) басқаруға, нысандарды таңдауға, жылжытуға және бағдарламаларды ашуға арналған манипулятор.',
+    howItWorks: 'Қазіргі оптикалық және лазерлік тінтуірлер төменгі бетке жарық түсіріп, микрокамера арқылы секундына мыңдаған сурет түсіріп, қозғалыс бағытын есептейді.',
+    whereUsed: 'Кез келген дербес компьютерде, дизайн студияларында, киберспортта.',
+    example: 'Графикалық дизайнер тінтуір арқылы суреттің бөлшектерін дәл белгілеп, өңдейді.',
+    fact: 'Тінтуірдің жүріп өткен қашықтығы «Микки» (Mickey) деп аталатын өлшем бірлігімен өлшенеді (1 микки ≈ 0,1 мм).',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="42" y="12" width="36" height="56" rx="18" fill="#0f172a" stroke="#00f5d4" stroke-width="2.2"/><line x1="60" y1="12" x2="60" y2="34" stroke="#38bdf8" stroke-width="1.5"/><line x1="42" y1="34" x2="78" y2="34" stroke="#38bdf8" stroke-width="1.5"/><rect x="57" y="18" width="6" height="11" rx="3" fill="#00f5d4"/></svg>`
+  },
+  {
+    id: 'microphone',
+    type: 'input',
+    name: 'Микрофон (Microphone)',
+    emoji: '🎤',
+    purpose: 'Дыбыстық толқындарды (адам дауысын, музыканы) қабылдап, компьютерге цифрлық дыбыс сигналы ретінде енгізеді.',
+    howItWorks: 'Дыбыс толқыны микрофон ішіндегі жұқа мембрананы тербелтеді, ал дыбыс картасы бұл тербелісті сандық кодқа (ADC) түрлендіреді.',
+    whereUsed: 'Онлайн сабақтарда, дыбыс жазу студияларында, дауыстық көмекшілерде (Siri, Google Assistant), стримингте.',
+    example: 'Оқушы Zoom сабағында мұғалімнің сұрағына микрофон арқылы жауап береді.',
+    fact: 'Алғашқы микрофонды 1876 жылы Александр Белл телефон аппаратының құрамында қолданған.',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="50" y="12" width="20" height="34" rx="10" fill="#1e293b" stroke="#00f5d4" stroke-width="2"/><line x1="50" y1="24" x2="70" y2="24" stroke="#38bdf8" stroke-width="1.5"/><line x1="50" y1="32" x2="70" y2="32" stroke="#38bdf8" stroke-width="1.5"/><path d="M40 34 A20 20 0 0 0 80 34" fill="none" stroke="#9b5de5" stroke-width="2.2"/><line x1="60" y1="54" x2="60" y2="68" stroke="#00f5d4" stroke-width="2.5"/><line x1="46" y1="68" x2="74" y2="68" stroke="#00f5d4" stroke-width="2.5"/></svg>`
+  },
+  {
+    id: 'webcam',
+    type: 'input',
+    name: 'Веб-камера (Webcam)',
+    emoji: '📷',
+    purpose: 'Нақты уақыт режимінде бейнекескін мен фотосуреттерді түсіріп, компьютерге енгізу құрылғысы.',
+    howItWorks: 'Объектив арқылы өткен жарық CMOS немесе CCD матрицасына түсіп, миллиондаған пиксельдік цифрлық кадрларға айналады.',
+    whereUsed: 'Бейнеконференцияларда, онлайн емтихандарда, қауіпсіздік жүйелерінде, блогингте.',
+    example: 'Қашықтан оқу кезінде сыныптастар бір-бірін веб-камера арқылы көреді.',
+    fact: 'Әлемдегі ең алғашқы веб-камера 1991 жылы Кембридж университетінде кофеқайнатқыштың бос немесе толы екенін тексеру үшін орнатылған!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="32" y="18" width="56" height="36" rx="12" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/><circle cx="60" cy="36" r="12" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2"/><circle cx="60" cy="36" r="5" fill="#00f5d4"/><path d="M44 64 L76 64 L68 54 L52 54 Z" fill="#1e293b" stroke="#9b5de5" stroke-width="1.5"/></svg>`
+  },
+  {
+    id: 'scanner',
+    type: 'input',
+    name: 'Сканер (Scanner)',
+    emoji: '📠',
+    purpose: 'Қағаздағы мәтінді, фотосуретті немесе сызбаны оптикалық түрде оқып, компьютерге электрондық кескін ретінде енгізеді.',
+    howItWorks: 'Сканер шамы қағаз бетіне жарық түсіреді, ал шағылысқан жарықты сезімтал датчиктер қабылдап, цифрлық суретке айналдырады.',
+    whereUsed: 'Кеңселерде, кітапханаларда, банктерде, архивтерде, мектептерде.',
+    example: 'Туу туралы куәлікті немесе қағаз суретті сканерден өткізіп, PDF файл ретінде сақтау.',
+    fact: 'OCR технологиясы сканерленген суреттегі әріптерді танып, оны кәдімгі өңделетін Word мәтініне айналдыра алады.',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="20" y="38" width="80" height="24" rx="5" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/><polygon points="24,38 92,20 96,25 28,42" fill="#1e293b" stroke="#9b5de5" stroke-width="1.8"/><line x1="30" y1="48" x2="90" y2="48" stroke="#00f5d4" stroke-width="2" stroke-dasharray="6 3"/></svg>`
+  },
+  {
+    id: 'joystick',
+    type: 'input',
+    name: 'Джойстик / Геймпад (Joystick)',
+    emoji: '🕹️',
+    purpose: 'Компьютерлік ойындарда, тренажерлерде және робототехникада нысандардың қозғалысын басқаруға арналған енгізу құрылғысы.',
+    howItWorks: 'Тұтқаны еңкейткенде немесе батырмаларды басқанда ішкі датчиктер (потенциометрлер) бағыт пен бұрышты компьютерге жібереді.',
+    whereUsed: 'Ойын консольдерінде, ұшқыштарды даярлайтын авиатренажерлерде, дрондарды басқаруда.',
+    example: 'Ұшқыш-студент арнайы джойстик арқылы ұшақ симуляторын басқарып жаттығады.',
+    fact: 'Джойстиктер бастапқыда компьютер ойындары үшін емес, нағыз ұшақтар мен радиомен басқарылатын құрылғылар үшін жасалған.',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="30" y="50" width="60" height="16" rx="6" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/><line x1="60" y1="50" x2="60" y2="26" stroke="#38bdf8" stroke-width="4"/><circle cx="60" cy="22" r="10" fill="#9b5de5" stroke="#00f5d4" stroke-width="2"/><circle cx="42" cy="58" r="3" fill="#00f5d4"/></svg>`
+  },
+  {
+    id: 'touchscreen',
+    type: 'input',
+    name: 'Сенсорлық экран (Touchscreen)',
+    emoji: '📱',
+    purpose: 'Саусақпен немесе стилуспен экран бетіне тікелей тию арқылы командалар мен ақпарат енгізу құрылғысы.',
+    howItWorks: 'Сыйымдылықты сенсор саусақ тиген нүктедегі электр өрісінің өзгерісін тіркеп, дәл координатты процессорға жібереді.',
+    whereUsed: 'Смартфондарда, планшеттерде, банкоматтарда, интерактивті тақталарда, терминалдарда.',
+    example: 'Қоғамдық көлікте немесе төлем терминалында экранды басу арқылы қызметті таңдау.',
+    fact: 'Сенсорлық экран бір мезгілде әрі енгізу, әрі шығару (кескін көрсету) қызметін атқаратын гибридті құрылғы саналады!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="38" y="10" width="44" height="62" rx="8" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/><rect x="43" y="16" width="34" height="48" rx="4" fill="#1e1b4b"/><circle cx="60" cy="40" r="8" fill="none" stroke="#00f5d4" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="60" cy="40" r="3" fill="#9b5de5"/></svg>`
+  },
+  {
+    id: 'graphic_tablet',
+    type: 'input',
+    name: 'Графикалық планшет (Graphic Tablet)',
+    emoji: '🎨',
+    purpose: 'Қолмен сурет салуға, сызба сызуға және электрондық қолтаңба қоюға арналған кәсіби енгізу құрылғысы.',
+    howItWorks: 'Арнайы қалам (стилус) планшет бетіне тигенде, электромагниттік тор қаламның орнын және басу күшін дәл анықтайды.',
+    whereUsed: 'Суретшілер, аниматорлар, 3D дизайнерлер, сәулетшілер және онлайн мұғалімдер арасында.',
+    example: 'Мультфильм аниматоры кейіпкердің бейнесін қағазға салғандай етіп графикалық планшетпен сызады.',
+    fact: 'Кәсіби графикалық планшеттер қаламның басу күшінің 8192 түрлі деңгейін сезе алады!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="20" y="18" width="72" height="48" rx="6" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/><rect x="30" y="24" width="54" height="36" rx="3" fill="#1e293b"/><line x1="75" y1="55" x2="104" y2="20" stroke="#9b5de5" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="56" r="2" fill="#00f5d4"/></svg>`
+  },
+  {
+    id: 'barcode_scanner',
+    type: 'input',
+    name: 'Штрих-код сканері (Barcode Scanner)',
+    emoji: '🏷️',
+    purpose: 'Тауар қаптамасындағы штрих-код немесе QR-кодты оқып, тауар туралы ақпаратты компьютерге лезде енгізеді.',
+    howItWorks: 'Лазерлік немесе жарықдиодты сәуле қара және ақ жолақтардан шағылысады, ал фотодатчик оны сандық кодқа айналдырады.',
+    whereUsed: 'Супермаркеттерде, қоймаларда, дәріханаларда, кітапханаларда, пошта бөлімшелерінде.',
+    example: 'Кассир тауарды сканерге жақындатқанда, экранда тауардың атауы мен бағасы бірден шығады.',
+    fact: 'Штрих-код арқылы ең алғаш сатылған тауар — 1974 жылы АҚШ-тағы Wrigley’s сағызы болған!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="24" y="20" width="44" height="40" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/><g fill="#f8fafc"><rect x="30" y="28" width="2" height="24"/><rect x="35" y="28" width="4" height="24"/><rect x="42" y="28" width="2" height="24"/><rect x="47" y="28" width="5" height="24"/><rect x="55" y="28" width="2" height="24"/><rect x="60" y="28" width="3" height="24"/></g><line x1="20" y1="40" x2="96" y2="40" stroke="#ef4444" stroke-width="2.5"/><rect x="82" y="30" width="16" height="20" rx="4" fill="#9b5de5"/></svg>`
+  },
+
+  // OUTPUT DEVICES (6)
+  {
+    id: 'monitor',
+    type: 'output',
+    name: 'Монитор (Monitor)',
+    emoji: '🖥️',
+    purpose: 'Компьютерде өңделген мәтіндік, графикалық және бейне ақпаратты экран бетіне шығарып көрсететін негізгі құрылғы.',
+    howItWorks: 'Бейнекартадан келген сигнал экрандағы миллиондаған ұсақ нүктелерді — пиксельдерді (RGB: қызыл, жасыл, көк) жарықтандырады.',
+    whereUsed: 'Барлық компьютерлік жүйелерде, мектептерде, кеңселерде, медициналық орталықтарда.',
+    example: 'Оқушы монитор экранынан видеосабақ көріп, презентация жасайды.',
+    fact: '4K ажыратымдылықтағы монитор экранында 8 миллионнан астам пиксель орналасады!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="22" y="12" width="76" height="48" rx="6" fill="#0f172a" stroke="#9b5de5" stroke-width="2.2"/><rect x="28" y="17" width="64" height="36" rx="3" fill="#1e1b4b"/><rect x="54" y="60" width="12" height="8" fill="#38bdf8"/><rect x="42" y="68" width="36" height="4" rx="2" fill="#00f5d4"/></svg>`
+  },
+  {
+    id: 'printer',
+    type: 'output',
+    name: 'Принтер (Printer)',
+    emoji: '🖨️',
+    purpose: 'Компьютердегі электрондық құжаттар мен суреттерді қағаз бетіне басып шығаратын құрылғы.',
+    howItWorks: 'Сиябүріккіш принтер сұйық бояуды микротамшылармен шашады, ал лазерлік принтер тонер ұнтағын лазер және қыздыру арқылы қағазға бекітеді.',
+    whereUsed: 'Мектептерде, кеңселерде, баспаханаларда, үйде, банктерде.',
+    example: 'Мұғалім тест тапсырмаларын принтер арқылы қағазға басып, оқушыларға таратады.',
+    fact: 'Қазіргі заманғы 3D-принтерлер қағазға емес, пластик пен металдан нағыз көлемді заттарды басып шығарады!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="36" y="12" width="48" height="16" rx="2" fill="#e2e8f0"/><rect x="22" y="26" width="76" height="28" rx="6" fill="#0f172a" stroke="#9b5de5" stroke-width="2"/><rect x="36" y="48" width="48" height="20" rx="2" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5"/><line x1="42" y1="54" x2="78" y2="54" stroke="#64748b" stroke-width="1.5"/><line x1="42" y1="60" x2="70" y2="60" stroke="#64748b" stroke-width="1.5"/></svg>`
+  },
+  {
+    id: 'speakers',
+    type: 'output',
+    name: 'Колонкалар (Speakers)',
+    emoji: '🔊',
+    purpose: 'Компьютердегі цифрлық дыбыстық ақпаратты сыртқа естілетін акустикалық дыбыс толқындарына айналдырып шығарады.',
+    howItWorks: 'Дыбыс картасынан келген электр сигналы динамик ішіндегі катушка мен магнитті тербелтіп, ауа толқындарын тудырады.',
+    whereUsed: 'Үйде, акт залдарында, кинотеатрларда, мектеп кабинеттерінде.',
+    example: 'Ағылшын тілі сабағында бүкіл сынып тыңдалым (listening) тапсырмасын колонка арқылы тыңдайды.',
+    fact: 'Дыбыс қаттылығы децибелмен (дБ), ал жиілігі герцпен (Гц) өлшенеді.',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="38" y="12" width="44" height="58" rx="8" fill="#0f172a" stroke="#9b5de5" stroke-width="2.2"/><circle cx="60" cy="27" r="7" fill="#1e293b" stroke="#00f5d4" stroke-width="2"/><circle cx="60" cy="50" r="13" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><circle cx="60" cy="50" r="5" fill="#9b5de5"/></svg>`
+  },
+  {
+    id: 'headphones',
+    type: 'output',
+    name: 'Құлаққап (Headphones)',
+    emoji: '🎧',
+    purpose: 'Дыбыстық ақпаратты айналадағы адамдарға кедергі келтірмей, жеке пайдаланушыға тікелей жеткізетін шығару құрылғысы.',
+    howItWorks: 'Құлаққап ішіндегі шағын динамиктер электр сигналдарын таза дыбыс толқындарына айналдырады. Көптеген үлгілерде микрофон да біріктірілген.',
+    whereUsed: 'Көлікте, кітапханада, онлайн сабақтарда, дыбыс студияларында, ойындарда.',
+    example: 'Оқушы кітапханада отырып, құлаққаппен бейнедәріс тыңдайды.',
+    fact: 'Белсенді шуды басу (ANC) технологиясы сыртқы шуға қарсы дыбыс толқынын жіберіп, тыныштық орнатады.',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><path d="M32 46 A28 28 0 0 1 88 46" fill="none" stroke="#00f5d4" stroke-width="4" stroke-linecap="round"/><rect x="24" y="42" width="14" height="24" rx="6" fill="#9b5de5" stroke="#fff" stroke-width="1.5"/><rect x="82" y="42" width="14" height="24" rx="6" fill="#9b5de5" stroke="#fff" stroke-width="1.5"/></svg>`
+  },
+  {
+    id: 'projector',
+    type: 'output',
+    name: 'Проектор (Projector)',
+    emoji: '📽️',
+    purpose: 'Компьютер экранындағы кескінді үлкейтіп, қабырғаға немесе арнайы үлкен экранға түсіретін шығару құрылғысы.',
+    howItWorks: 'Қуатты жарық көзі (LED немесе лазер) LCD/DLP матрицасы мен линзалар жүйесі арқылы өтіп, кескінді бірнеше есе үлкейтеді.',
+    whereUsed: 'Мектеп сыныптарында, университет дәрісханаларында, кинотеатрларда, бизнес конференцияларда.',
+    example: 'Оқушы өз жобасының презентациясын проектор арқылы бүкіл сыныпқа көрсетеді.',
+    fact: 'Заманауи лазерлік проекторлар 300 дюймге дейінгі алып экран кескінін бере алады!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="20" y="26" width="64" height="32" rx="6" fill="#0f172a" stroke="#9b5de5" stroke-width="2"/><circle cx="70" cy="42" r="10" fill="#1e1b4b" stroke="#00f5d4" stroke-width="2"/><polygon points="80,36 108,22 108,62 80,48" fill="#00f5d4" fill-opacity="0.22"/></svg>`
+  },
+  {
+    id: 'plotter',
+    type: 'output',
+    name: 'Плоттер / Сызбашы (Plotter)',
+    emoji: '📐',
+    purpose: 'Үлкен форматтағы (A1, A0 және одан да үлкен) дәл инженерлік сызбаларды, карталарды және баннерлерді басып шығаратын құрылғы.',
+    howItWorks: 'Векторлық координаттар бойынша қозғалатын баспа бастиегі немесе қалам рулондық қағазға өте жоғары дәлдікпен сызықтар түсіреді.',
+    whereUsed: 'Сәулет-құрылыс бюроларында, жарнама агенттіктерінде, картографияда, зауыттарда.',
+    example: 'Сәулетші жаңа мектеп ғимаратының үлкен сызбасын плоттермен басып шығарады.',
+    fact: 'Алғашқы плоттерлер қағазға кәдімгі сиялы қаламдарды робот қолымен жылжытып сызған!',
+    svg: `<svg viewBox="0 0 120 80" class="w-full h-28"><rect x="16" y="18" width="88" height="24" rx="5" fill="#0f172a" stroke="#9b5de5" stroke-width="2"/><line x1="28" y1="42" x2="28" y2="68" stroke="#38bdf8" stroke-width="3"/><line x1="92" y1="42" x2="92" y2="68" stroke="#38bdf8" stroke-width="3"/><rect x="34" y="36" width="52" height="26" fill="#f8fafc" stroke="#00f5d4" stroke-width="1.5"/><path d="M40 54 L55 42 L68 50 L80 40" fill="none" stroke="#9b5de5" stroke-width="2"/></svg>`
+  }
+];
+
+/* ============================================================================
+   2. STATE & GAMIFICATION ENGINE (LOCALSTORAGE PERSISTENCE)
+   ============================================================================ */
+let userState = JSON.parse(localStorage.getItem('it_world_state')) || {
+  points: 0,
+  completedTopics: [],
+  completedGames: [],
+  quizBestScore: 0,
+  quizTaken: false,
+  soundEnabled: true
+};
+
+function saveState() {
+  localStorage.setItem('it_world_state', JSON.stringify(userState));
+  updateGamificationUI();
+}
+
+function addPoints(pts, reason = '') {
+  userState.points += pts;
+  playSuccess();
+  saveState();
+  if (reason) showToast(`+${pts} ұпай! ${reason}`);
+}
+
+function markTopicDone(topicId, pts) {
+  if (!userState.completedTopics.includes(topicId)) {
+    userState.completedTopics.push(topicId);
+    addPoints(pts, 'Тақырып меңгерілді!');
+  } else {
+    showToast('Бұл тақырып бұрын белгіленген ✅');
+  }
+  updateTopicButtons();
+}
+
+function updateTopicButtons() {
+  userState.completedTopics.forEach(id => {
+    const btn = document.getElementById(`btn-${id}`);
+    if (btn) {
+      btn.textContent = '🌟 Меңгерілді!';
+      btn.classList.add('bg-emerald-500/30', 'border-emerald-400', 'text-emerald-200');
+    }
+  });
+}
+
+function getRankInfo(pts) {
+  if (pts >= 350) return { short: 'IT сарапшысы', full: 'IT сарапшысы (350+ ұпай)' };
+  if (pts >= 150) return { short: 'Құрылғылар білгірі', full: 'Құрылғылар білгірі (150–349 ұпай)' };
+  return { short: 'IT бастаушы', full: 'IT бастаушы (0–149 ұпай)' };
+}
+
+function updateGamificationUI() {
+  const rank = getRankInfo(userState.points);
+  document.getElementById('nav-points').textContent = userState.points;
+  document.getElementById('nav-rank').textContent = rank.short;
+  document.getElementById('rank-title-full').textContent = rank.full;
+
+  // Progress calculation: 6 topics + 8 games + 1 quiz = 15 milestones
+  const totalMilestones = 15;
+  const doneCount = userState.completedTopics.length + userState.completedGames.length + (userState.quizTaken ? 1 : 0);
+  const pct = Math.min(100, Math.round((doneCount / totalMilestones) * 100));
+
+  document.getElementById('progress-percent').textContent = `${pct}%`;
+  document.getElementById('main-progress-bar').style.width = `${pct}%`;
+  document.getElementById('global-progress-bar').style.width = `${Math.max(5, pct)}%`;
+
+  // Badges
+  const badges = [
+    { icon: '📘', title: 'Теория шебері', unlocked: userState.completedTopics.length >= 6 },
+    { icon: '🎮', title: 'Ойын чемпионы', unlocked: userState.completedGames.length >= 4 },
+    { icon: '🧠', title: 'Тест үздігі', unlocked: userState.quizBestScore >= 12 },
+    { icon: '👑', title: 'IT сарапшысы', unlocked: userState.points >= 350 }
+  ];
+  const container = document.getElementById('badges-container');
+  container.innerHTML = badges.map(b => `
+    <div class="px-3.5 py-2 rounded-2xl border text-xs font-bold flex items-center gap-2 transition ${
+      b.unlocked
+        ? 'bg-gradient-to-r from-cyan-500/25 to-purple-500/25 border-cyan-400 text-cyan-200 shadow-md shadow-cyan-500/20'
+        : 'bg-slate-900/60 border-slate-700/70 text-slate-500 opacity-60'
+    }">
+      <span class="text-base">${b.icon}</span>
+      <span>${b.title}</span>
+    </div>
+  `).join('');
+
+  // Certificate requirement note
+  const certMsg = document.getElementById('cert-requirement-msg');
+  if (userState.points >= 150 || doneCount >= 8) {
+    certMsg.textContent = '✅ Құттықтаймыз! Сертификат алу шарты орындалды.';
+    certMsg.className = 'text-xs text-emerald-400 font-semibold';
+  } else {
+    certMsg.textContent = `Сертификатты ашу үшін кемінде 150 ұпай жинаңыз (қазір: ${userState.points} ұпай).`;
+  }
+}
+
+/* ============================================================================
+   3. SOUND EFFECTS & AMBIENT SYNTH AUDIO (WEB AUDIO API — ZERO EXTERNAL FILES)
+   ============================================================================ */
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playTone(freq, type = 'sine', duration = 0.12, vol = 0.08) {
+  if (!userState.soundEnabled) return;
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playClick() { playTone(520, 'triangle', 0.08, 0.06); }
+function playSuccess() {
+  playTone(523.25, 'sine', 0.12, 0.09);
+  setTimeout(() => playTone(659.25, 'sine', 0.12, 0.09), 90);
+  setTimeout(() => playTone(783.99, 'sine', 0.2, 0.09), 180);
+}
+function playError() {
+  playTone(220, 'sawtooth', 0.18, 0.07);
+  setTimeout(() => playTone(180, 'sawtooth', 0.22, 0.07), 120);
+}
+
+function toggleSound() {
+  userState.soundEnabled = !userState.soundEnabled;
+  document.getElementById('sound-toggle').textContent = userState.soundEnabled ? '🔊' : '🔇';
+  saveState();
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('music-toggle');
+  if (musicPlaying) {
+    clearInterval(musicInterval);
+    musicPlaying = false;
+    btn.classList.remove('ring-2', 'ring-purple-400');
+    showToast('Фондық музыка өшірілді');
+  } else {
+    initAudio();
+    const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63];
+    let i = 0;
+    musicPlaying = true;
+    btn.classList.add('ring-2', 'ring-purple-400');
+    showToast('🎵 Космостық IT музыка қосылды');
+    musicInterval = setInterval(() => {
+      if (userState.soundEnabled) playTone(notes[i % notes.length], 'sine', 0.45, 0.03);
+      i++;
+    }, 650);
+  }
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('light-mode');
+  const isLight = document.body.classList.contains('light-mode');
+  document.getElementById('theme-toggle').textContent = isLight ? '☀️' : '🌙';
+  playClick();
+}
+
+function showToast(msg) {
+  const toast = document.createElement('div');
+  toast.className = 'fixed top-20 right-5 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 border border-cyan-400 text-cyan-200 text-xs sm:text-sm font-bold shadow-2xl transition-all';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 2600);
+}
+
+/* ============================================================================
+   4. RENDER DEVICE CARDS & MODAL
+   ============================================================================ */
+function renderDeviceCards() {
+  const inputGrid = document.getElementById('input-devices-grid');
+  const outputGrid = document.getElementById('output-devices-grid');
+
+  DEVICES.forEach(dev => {
+    const isInput = dev.type === 'input';
+    const badgeColor = isInput ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30' : 'bg-purple-500/20 text-purple-300 border-purple-400/30';
+    const cardHTML = `
+      <div onclick="openDeviceModal('${dev.id}')" class="glass-card rounded-3xl p-5 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${badgeColor}">
+              ${isInput ? '📥 Енгізу құрылғысы' : '📤 Шығару құрылғысы'}
+            </span>
+            <span class="text-xl">${dev.emoji}</span>
+          </div>
+          <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3 mb-4 group-hover:scale-105 transition">
+            ${dev.svg}
+          </div>
+          <h4 class="font-cyber text-lg font-bold group-hover:text-cyan-300 transition">${dev.name}</h4>
+          <p class="text-xs sm:text-sm opacity-80 mt-2 line-clamp-2">${dev.purpose}</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-cyan-400">
+          <span>Толық ақпаратты ашу</span>
+          <span class="group-hover:translate-x-1 transition">→</span>
+        </div>
+      </div>
+    `;
+    if (isInput) inputGrid.innerHTML += cardHTML;
+    else outputGrid.innerHTML += cardHTML;
+  });
+}
+
+function openDeviceModal(id) {
+  const dev = DEVICES.find(d => d.id === id);
+  if (!dev) return;
+  playClick();
+  const isInput = dev.type === 'input';
+  document.getElementById('device-modal-content').innerHTML = `
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">${dev.emoji}</span>
+        <div>
+          <span class="text-xs font-bold uppercase ${isInput ? 'text-cyan-400' : 'text-purple-400'}">
+            ${isInput ? 'Ақпаратты енгізу құрылғысы' : 'Ақпаратты шығару құрылғысы'}
+          </span>
+          <h3 class="font-cyber text-xl sm:text-2xl font-black">${dev.name}</h3>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 max-w-xs mx-auto">
+        ${dev.svg}
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <strong class="text-cyan-300 block mb-1">🎯 Не үшін қолданылады?</strong>
+          <p class="opacity-85">${dev.purpose}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <strong class="text-purple-300 block mb-1">⚙️ Қалай жұмыс істейді?</strong>
+          <p class="opacity-85">${dev.howItWorks}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <strong class="text-blue-300 block mb-1">📍 Қай жерде қолданылады?</strong>
+          <p class="opacity-85">${dev.whereUsed}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <strong class="text-emerald-300 block mb-1">🌍 Өмірден нақты мысал:</strong>
+          <p class="opacity-85">${dev.example}</p>
+        </div>
+      </div>
+      <div class="p-4 rounded-2xl bg-gradient-to-r from-cyan-950/80 to-purple-950/80 border border-cyan-400/30 text-xs sm:text-sm">
+        <strong class="text-amber-300">💡 Қызықты факт:</strong> ${dev.fact}
+      </div>
+    </div>
+  `;
+  document.getElementById('device-modal').classList.remove('hidden');
+}
+
+function closeDeviceModal() {
+  document.getElementById('device-modal').classList.add('hidden');
+}
+
+/* Interactive Scenario & Data Flow */
+function showScenario(key) {
+  playClick();
+  const data = {
+    essay: '<strong>📝 Реферат жазу:</strong> 1) <em>Пернетақта</em> мен <em>тінтуір</em> арқылы мәтін теріледі (Енгізу) ➔ 2) <em>Монитор</em> мәтінді көрсетеді (Шығару) ➔ 3) <em>Принтер</em> дайын рефератты қағазға басады (Шығару).',
+    video: '<strong>📹 Бейнеқоңырау:</strong> 1) <em>Веб-камера</em> бейнеңді, <em>микрофон</em> дауысыңды компьютерге енгізеді ➔ 2) <em>Монитор</em> досыңды көрсетіп, <em>құлаққап/колонка</em> оның дауысын шығарады.',
+    shop: '<strong>🛒 Супермаркет:</strong> 1) <em>Штрих-код сканері</em> тауар кодын оқиды (Енгізу) ➔ 2) <em>Монитор</em> бағасын көрсетеді, <em>чек принтері</em> түбіртек басып шығарады (Шығару).',
+    game: '<strong>🎮 3D Ойын:</strong> 1) <em>Джойстик/Пернетақта</em> кейіпкерді басқарады (Енгізу) ➔ 2) <em>Монитор</em> графиканы, <em>колонкалар</em> ойын дыбыстарын шығарады (Шығару).'
+  };
+  document.getElementById('scenario-output').innerHTML = data[key];
+}
+
+function triggerDataSimulation() {
+  const status = document.getElementById('flow-status');
+  status.textContent = '⚡ Сигнал жіберілді: Пернетақта (01000001) ➔ CPU ➔ RAM ➔ Монитор экранына «А» әрпі шықты!';
+  status.classList.add('text-amber-300');
+  setTimeout(() => {
+    status.textContent = 'Статус: Деректер ағыны сәтті аяқталды!';
+    status.classList.remove('text-amber-300');
+  }, 3000);
+}
+
+/* ============================================================================
+   5. ALL 8 INTERACTIVE GAMES (FULLY FUNCTIONAL WITH SCORING & ANSWERS)
+   ============================================================================ */
+let activeGame = 1;
+let gameTimer = null;
+
+function selectGame(num) {
+  activeGame = num;
+  clearInterval(gameTimer);
+  playClick();
+  document.querySelectorAll('.game-tab-btn').forEach(btn => {
+    if (Number(btn.dataset.game) === num) {
+      btn.classList.add('border-cyan-400', 'bg-cyan-500/20', 'text-cyan-200');
+      btn.classList.remove('border-slate-700', 'bg-slate-900/70');
+    } else {
+      btn.classList.remove('border-cyan-400', 'bg-cyan-500/20', 'text-cyan-200');
+      btn.classList.add('border-slate-700', 'bg-slate-900/70');
+    }
+  });
+
+  if (num === 1) renderGame1();
+  if (num === 2) renderGame2();
+  if (num === 3) renderGame3();
+  if (num === 4) renderGame4();
+  if (num === 5) renderGame5();
+  if (num === 6) renderGame6();
+  if (num === 7) renderGame7();
+  if (num === 8) renderGame8();
+}
+
+function completeGameReward(gameId, scoreText) {
+  if (!userState.completedGames.includes(gameId)) {
+    userState.completedGames.push(gameId);
+    addPoints(30, `${gameId}-ойын аяқталды!`);
+  } else {
+    playSuccess();
+    showToast(`Ойын нәтижесі: ${scoreText}`);
+  }
+}
+
+/* GAME 1: Құрылғыны тап (Identify by SVG) */
+let g1Idx = 0, g1Score = 0;
+const g1Pool = [DEVICES[0], DEVICES[4], DEVICES[10], DEVICES[14], DEVICES[8]];
+function renderGame1() {
+  if (g1Idx >= g1Pool.length) {
+    completeGameReward('g1', `${g1Score}/${g1Pool.length}`);
+    document.getElementById('game-arena').innerHTML = `
+      <div class="text-center space-y-4 py-8">
+        <div class="text-5xl">🏆</div>
+        <h3 class="font-cyber text-2xl font-bold text-cyan-300">1-ойын аяқталды!</h3>
+        <p class="text-lg">Сенің нәтижең: <strong>${g1Score} / ${g1Pool.length}</strong> дұрыс жауап!</p>
+        <button onclick="g1Idx=0; g1Score=0; renderGame1()" class="neon-btn px-6 py-3 rounded-xl text-sm">🔄 Қайта ойнау</button>
+      </div>`;
+    return;
+  }
+  const target = g1Pool[g1Idx];
+  const options = [target, ...DEVICES.filter(d => d.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3)].sort(() => 0.5 - Math.random());
+  document.getElementById('game-arena').innerHTML = `
+    <div class="max-w-xl mx-auto text-center space-y-5">
+      <div class="flex justify-between text-xs font-bold text-cyan-400">
+        <span>1️⃣ ҚҰРЫЛҒЫНЫ ТАП</span>
+        <span>Сұрақ ${g1Idx + 1}/${g1Pool.length} • Ұпай: ${g1Score}</span>
+      </div>
+      <div class="p-6 rounded-2xl bg-slate-950 border border-cyan-500/30 max-w-xs mx-auto">${target.svg}</div>
+      <p class="font-bold">Бұл қандай құрылғы?</p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        ${options.map(o => `<button onclick="checkGame1('${o.id}', '${target.id}')" class="p-3.5 rounded-xl bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400 font-semibold text-sm transition">${o.name}</button>`).join('')}
+      </div>
+      <div id="g1-feedback" class="text-sm font-bold min-h-[24px]"></div>
+    </div>`;
+}
+function checkGame1(chosen, correct) {
+  const fb = document.getElementById('g1-feedback');
+  if (chosen === correct) { g1Score++; playSuccess(); fb.innerHTML = '<span class="text-emerald-400">✅ Дұрыс! Жарайсың!</span>'; }
+  else { const cName = DEVICES.find(d => d.id === correct).name; playError(); fb.innerHTML = `<span class="text-rose-400">❌ Қате! Дұрыс жауап: ${cName}</span>`; }
+  setTimeout(() => { g1Idx++; renderGame1(); }, 1100);
+}
+
+/* GAME 2: Қай топқа жатады? (Input vs Output Sorting) */
+let g2Idx = 0, g2Score = 0;
+const g2Items = [
+  { name: 'Пернетақта ⌨️', type: 'input' },
+  { name: 'Принтер 🖨️', type: 'output' },
+  { name: 'Микрофон 🎤', type: 'input' },
+  { name: 'Монитор 🖥️', type: 'output' },
+  { name: 'Сканер 📠', type: 'input' },
+  { name: 'Плоттер 📐', type: 'output' },
+  { name: 'Штрих-код сканері 🏷️', type: 'input' },
+  { name: 'Проектор 📽️', type: 'output' }
+];
+function renderGame2() {
+  if (g2Idx >= g2Items.length) {
+    completeGameReward('g2', `${g2Score}/${g2Items.length}`);
+    document.getElementById('game-arena').innerHTML = `
+      <div class="text-center space-y-4 py-8">
+        <div class="text-5xl">🎯</div>
+        <h3 class="font-cyber text-2xl font-bold text-purple-300">Сұрыптау аяқталды!</h3>
+        <p class="text-lg">Дұрыс бөлінген құрылғылар: <strong>${g2Score} / ${g2Items.length}</strong></p>
+        <button onclick="g2Idx=0; g2Score=0; renderGame2()" class="neon-btn px-6 py-3 rounded-xl text-sm">🔄 Қайта ойнау</button>
+      </div>`;
+    return;
+  }
+  const cur = g2Items[g2Idx];
+  document.getElementById('game-arena').innerHTML = `
+    <div class="max-w-xl mx-auto text-center space-y-6 py-4">
+      <div class="flex justify-between text-xs font-bold text-purple-400">
+        <span>2️⃣ ҚАЙ ТОПҚА ЖАТАДЫ?</span>
+        <span>${g2Idx + 1}/${g2Items.length} • Дұрыс: ${g2Score}</span>
+      </div>
+      <div class="p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-indigo-950 border-2 border-cyan-400/50 text-2xl sm:text-3xl font-cyber font-bold">
+        ${cur.name}
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <button onclick="checkGame2('input')" class="p-5 rounded-2xl bg-cyan-500/20 hover:bg-cyan-500/35 border-2 border-cyan-400 font-bold text-cyan-200 transition">
+          📥 Енгізу құрылғысы
+        </button>
+        <button onclick="checkGame2('output')" class="p-5 rounded-2xl bg-purple-500/20 hover:bg-purple-500/35 border-2 border-purple-400 font-bold text-purple-200 transition">
+          📤 Шығару құрылғысы
+        </button>
+      </div>
+      <div id="g2-fb" class="text-sm font-bold min-h-[24px]"></div>
+    </div>`;
+}
+function checkGame2(ans) {
+  const cur = g2Items[g2Idx];
+  const fb = document.getElementById('g2-fb');
+  if (ans === cur.type) { g2Score++; playSuccess(); fb.innerHTML = '<span class="text-emerald-400">✅ Дәл таптың!</span>'; }
+  else { playError(); fb.innerHTML = `<span class="text-rose-400">❌ Бұл ${cur.type === 'input' ? 'Енгізу' : 'Шығару'} құрылғысына жатады.</span>`; }
+  setTimeout(() => { g2Idx++; renderGame2(); }, 950);
+}
+
+/* GAME 3: Сәйкестендір (Match Name & Function/Icon) */
+let g3SelectedLeft = null, g3Matched = [];
+const g3Pairs = [
+  { id: 'p1', left: '📐 Плоттер', right: 'Үлкен форматтағы сызбаларды басады' },
+  { id: 'p2', left: '🏷️ Штрих-код сканері', right: 'Дүкенде тауар кодын оқиды' },
+  { id: 'p3', left: '🎨 Графикалық планшет', right: 'Стилуспен цифрлық сурет салады' },
+  { id: 'p4', left: '📽️ Проектор', right: 'Кескінді үлкен қабырғаға түсіреді' }
+];
+function renderGame3() {
+  if (g3Matched.length === g3Pairs.length) {
+    completeGameReward('g3', '4/4');
+    document.getElementById('game-arena').innerHTML = `
+      <div class="text-center space-y-4 py-8">
+        <div class="text-5xl">🔗</div>
+        <h3 class="font-cyber text-2xl font-bold text-cyan-300">Барлық жұптар дұрыс сәйкестендірілді!</h3>
+        <button onclick="g3Matched=[]; g3SelectedLeft=null; renderGame3()" class="neon-btn px-6 py-3 rounded-xl text-sm">🔄 Қайта ойнау</button>
+      </div>`;
+    return;
+  }
+  const rightShuffled = [...g3Pairs].reverse();
+  document.getElementById('game-arena').innerHTML = `
+    <div class="max-w-3xl mx-auto space-y-5">
+      <div class="text-xs font-bold text-cyan-400">3️⃣ СӘЙКЕСТЕНДІР — Сол жақтан құрылғыны, оң жақтан оның қызметін таңда!</div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="space-y-3">
+          ${g3Pairs.map(p => `
+            <button onclick="pickG3Left('${p.id}')" ${g3Matched.includes(p.id) ? 'disabled' : ''} class="w-full p-4 rounded-xl border text-left font-bold text-sm transition ${
+              g3Matched.includes(p.id) ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 opacity-60' :
+              g3SelectedLeft === p.id ? 'bg-cyan-500/30 border-cyan-400' : 'bg-slate-900 border-slate-700 hover:border-cyan-400'
+            }">${p.left}</button>`).join('')}
+        </div>
+        <div class="space-y-3">
+          ${rightShuffled.map(p => `
+            <button onclick="pickG3Right('${p.id}')" ${g3Matched.includes(p.id) ? 'disabled' : ''} class="w-full p-4 rounded-xl border text-left text-sm transition ${
+              g3Matched.includes(p.id) ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 opacity-60' : 'bg-slate-900 border-slate-700 hover:border-purple-400'
+            }">${p.right}</button>`).join('')}
+        </div>
+      </div>
+      <div id="g3-fb" class="text-center text-sm font-bold"></div>
+    </div>`;
+}
+function pickG3Left(id) { g3SelectedLeft = id; playClick(); renderGame3(); }
+function pickG3Right(id) {
+  if (!g3SelectedLeft) { showToast('Алдымен сол жақтан құрылғыны таңдаңыз!'); return; }
+  if (g3SelectedLeft === id) {
+    g3Matched.push(id);
+    g3SelectedLeft = null;
+    playSuccess();
+    renderGame3();
+  } else {
+    playError();
+    document.getElementById('g3-fb').innerHTML = '<span class="text-rose-400">❌ Сәйкес келмеді, қайта байқап көр!</span>';
+  }
+}
+
+/* GAME 4: Құпия құрылғы (Riddles) */
+let g4Idx = 0, g4Score = 0;
+const g4Riddles = [
+  { r: 'Өзі кішкентай, құйрығы бар, экрандағы жебені қайда бұрсаң сонда барады. Бұл не?', a: 'Тінтуір', opts: ['Тінтуір', 'Пернетақта', 'Сканер', 'Принтер'] },
+  { r: 'Қағаздағы суретті компьютер ішіне көшіріп беретін сиқырлы айна секілді құрылғы.', a: 'Сканер', opts: ['Монитор', 'Сканер', 'Проектор', 'Колонка'] },
+  { r: 'Онсыз компьютер не істеп жатқанын көре алмайсың, бейне мен мәтінді көз алдыңа әкеледі.', a: 'Монитор', opts: ['Микрофон', 'Монитор', 'Джойстик', 'Плоттер'] },
+  { r: 'Ол компьютердегі құжаттарды ақ қағазға сиямен немесе лазермен басып береді.', a: 'Принтер', opts: ['Принтер', 'Веб-камера', 'Құлаққап', 'Тінтуір'] }
+];
+function renderGame4() {
+  if (g4Idx >= g4Riddles.length) {
+    completeGameReward('g4', `${g4Score}/${g4Riddles.length}`);
+    document.getElementById('game-arena').innerHTML = `
+      <div class="text-center space-y-4 py-8">
+        <div class="text-5xl">🕵️‍♂️</div>
+        <h3 class="font-cyber text-2xl font-bold text-amber-300">Барлық жұмбақтар шешілді!</h3>
+        <p class="text-lg">Нәтиже: <strong>${g4Score} / ${g4Riddles.length}</strong></p>
+        <button onclick="g4Idx=0; g4Score=0; renderGame4()" class="neon-btn px-6 py-3 rounded-xl text-sm">🔄 Қайта ойнау</button>
+      </div>`;
+    return;
+  }
+  const cur = g4Riddles[g4Idx];
+  document.getElementById('game-arena').innerHTML = `
+    <div class="max-w-xl mx-auto text-center space-y-6 py-4">
+      <div class="text-xs font-bold text-amber-400">4️⃣ ҚҰПИЯ ҚҰРЫЛҒЫ — Жұмбақ ${g4Idx + 1}/${g4Riddles.length}</div>
+      <blockquote class="p-6 rounded-2xl bg-slate-900/90 border border-amber-400/40 text-base sm:text-lg italic leading-relaxed">
+        «${cur.r}»
+      </blockquote>
+      <div class="grid grid-cols-2 gap-3">
+        ${cur.opts.map(o => `<button onclick="checkGame4('${o}')" class="p-3.5 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 font-bold text-sm transition">${o}</button>`).join('')}
+      </div>
+      <div id="g4-fb" class="text-sm font-bold min-h-[24px]"></div>
+    </div>`;
+}
+function checkGame4(ans) {
+  const cur = g4Riddles[g4Idx];
+  const fb = document.getElementById('g4-fb');
+  if (ans === cur.a) { g4Score++; playSuccess(); fb.innerHTML = '<span class="text-emerald-400">✅ Тапқырсың! Дұрыс жауап!</span>'; }
+  else { playError(); fb.innerHTML = `<span class="text-rose-400">❌ Дұрыс жауап: ${cur.a}</span>`; }
+  setTimeout(() => { g4Idx++; renderGame4(); }, 1000);
+}
+
+/* GAME 5: Жылдам жауап (Timed Blitz Quiz) */
+let g5Time = 20, g5Score = 0, g5Idx = 0;
+const g5Qs = [
+  { q: 'Микрофон — енгізу құрылғысы ма?', a: 'Иә' },
+  { q: 'Принтер ақпаратты компьютерге енгізе ме?', a: 'Жоқ' },
+  { q: 'Веб-камера бейне ақпаратты енгізе ме?', a: 'Иә' },
+  { q: 'Колонка шығару құрылғысы ма?', a: 'Иә' },
+  { q: 'Джойстик шығару құрылғысы ма?', a: 'Жоқ' },
+  { q: 'Плоттер үлкен сызбаларды басып шығара ма?', a: 'Иә' }
+];
+function renderGame5() {
+  g5Time = 20; g5Score = 0; g5Idx = 0;
+  updateGame5UI();
+  gameTimer = setInterval(() => {
+    g5Time--;
+    const tEl = document.getElementById('g5-timer');
+    if (tEl) tEl.textContent = `${g5Time} сек`;
+    if (g5Time <= 0) {
+      clearInterval(gameTimer);
+      finishGame5();
+    }
+  }, 1000);
+}
+function updateGame5UI() {
+  if (g5Idx >= g5Qs.length) { clearInterval(gameTimer); finishGame5(); return; }
+  const cur = g5Qs[g5Idx];
+  document.getElementById('game-arena').innerHTML = `
+    <div class="max-w-xl mx-auto text-center space-y-6 py-4">
+      <div class="flex justify-between items-center text-xs font-bold">
+        <span class="text-cyan-400">5️⃣ ЖЫЛДАМ ЖАУАП (БЛИЦ)</span>
+        <span id="g5-timer" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400 text-rose-300">${g5Time} сек</span>
+      </div>
+      <div class="p-7 rounded-2xl bg-slate-900 border border-cyan-500/30 text-xl font-bold">${cur.q}</div>
+      <div class="grid grid-cols-2 gap-4">
+        <button onclick="ansGame5('Иә')" class="p-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400 font-bold text-emerald-200">✅ ИӘ (Дұрыс)</button>
+        <button onclick="ansGame5('Жоқ')" class="p-4 rounded-2xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400 font-bold text-rose-200">❌ ЖОҚ (Қате)</button>
+      </div>
+    </div>`;
+}
+function ansGame5(val) {
+  if (val === g5Qs[g5Idx].a) { g5Score++; playSuccess(); } else { playError(); }
+  g5Idx++;
+  updateGame5UI();
+}
+function finishGame5() {
+  completeGameReward('g5', `${g5Score}/${g5Qs.length}`);
+  document.getElementById('game-arena').innerHTML = `
+    <div class="text-center space-y-4 py-8">
+      <div class="text-5xl">⚡</div>
+      <h3 class="font-cyber text-2xl font-bold text-cyan-300">Уақыт аяқталды!</h3>
+      <p class="text-lg">Жылдам жауап нәтижесі: <strong>${g5Score} / ${g5Qs.length}</strong></p>
+      <button onclick="renderGame5()" class="neon-btn px-6 py-3 rounded-xl text-sm">🔄 Қайта ойнау</button>
+    </div>`;
+}
+
+/* GAME 6: Қате тап (Spot the Mistake) */
+let g6Idx = 0, g6Score = 0;
+const g6Cases = [
+  {
+    stmt: '«Оқушы микрофон арқылы ән тыңдап, ал құлаққап арқылы дауысын компьютерге жазды.»',
+    fix: 'Микрофон дыбысты енгізеді, ал құлаққап дыбысты шығарады (орындары ауысып кеткен)!',
+    opts: ['Микрофон мен құлаққаптың қызметі ауысып кеткен', 'Ешқандай қате жоқ', 'Оқушы монитор қолдануы керек еді']
+  },
+  {
+    stmt: '«Қағаздағы суретті компьютерге енгізу үшін біз принтерді қолданамыз.»',
+    fix: 'Қағаздан компьютерге енгізу үшін сканер қолданылады, принтер қағазға шығарады.',
+    opts: ['Принтер емес, сканер қолданылады', 'Бұл тұжырым толық дұрыс', 'Плоттермен енгізу керек']
+  },
+  {
+    stmt: '«Штрих-код сканері тауардың бағасын қағаз чекке басып шығарады.»',
+    fix: 'Штрих-код сканері кодты оқиды (енгізеді), ал чекті чек принтері шығарады.',
+    opts: ['Сканер кодты тек оқиды, чекті принтер басады', 'Сканер лазермен чек басады', 'Қате жоқ']
+  }
+];
+function renderGame6() {
+  if (g6Idx >= g6Cases.length) {
+    completeGameReward('g6', `${g6Score}/${g6Cases.length}`);
+    document.getElementById('game-arena').innerHTML = `
+      <div class="text-center space-y-4 py-8">
+        <div class="text-5xl">🔍</div>
+        <h3 class="font-cyber text-2xl font-bold text-purple-300">Барлық қателер табылды!</h3>
+        <p class="text-lg">Дұрыс талдау: <strong>${g6Score} / ${g6Cases.length}</strong></p>
+        <button onclick="g6Idx=0; g6Score=0; renderGame6()" class="neon-btn px-6 py-3 rounded-xl text-sm">🔄 Қайта ойнау</button>
+      </div>`;
+    return;
+  }
+  const cur = g6Cases[g6Idx];
+  document.getElementById('game-arena').innerHTML = `
+    <div class="max-w-2xl mx-auto space-y-5 py-3">
+      <div class="text-xs font-bold text-rose-400">6️⃣ ҚАТЕ ТАП — Сөйлемдегі логикалық қатені анықта! (${g6Idx + 1}/${g6Cases.length})</div>
+      <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-400/40 text-base font-semibold">${cur.stmt}</div>
+      <div class="space-y-2.5">
+        ${cur.opts.map((o, i) => `<button onclick="checkGame6(${i})" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 text-left text-sm font-medium transition">${o}</button>`).join('')}
+      </div>
+      <div id="g6-fb" class="text-xs sm:text-sm font-bold min-h-[28px]"></div>
+    </div>`;
+}
+function checkGame6(i) {
+  const cur = g6Cases[g6Idx];
+  const fb = document.getElementById('g6-fb');
+  if (i === 0) { g6Score++; playSuccess(); fb.innerHTML = `<span class="text-emerald-400">✅ Дұрыс! ${cur.fix}</span>`; }
+  else { playError(); fb.innerHTML = `<span class="text-rose-400">❌ Қате! Түсіндірме: ${cur.fix}</span>`; }
+  setTimeout(() => { g6Idx++; renderGame6(); }, 1600);
+}
+
+/* GAME 7: Компьютерді құрастыр (Build the Workstation) */
+let g7Installed = [];
+const g7Slots = [
+  { id: 'monitor', label: '🖥️ Монитор (Кескін шығару)' },
+  { id: 'keyboard', label: '⌨️ Пернетақта (Мәтін енгізу)' },
+  { id: 'mouse', label: '🖱️ Тінтуір (Меңзерді басқару)' },
+  { id: 'speakers', label: '🔊 Колонкалар (Дыбыс шығару)' },
+  { id: 'webcam', label: '📷 Веб-камера (Бейне енгізу)' }
+];
+function renderGame7() {
+  const done = g7Installed.length === g7Slots.length;
+  if (done) completeGameReward('g7', '5/5');
+  document.getElementById('game-arena').innerHTML = `
+    <div class="max-w-3xl mx-auto space-y-6">
+      <div class="flex justify-between items-center text-xs font-bold text-cyan-400">
+        <span>7️⃣ КОМПЬЮТЕРДІ ҚҰРАСТЫР — Барлық құрылғыларды жүйелік блокқа қос!</span>
+        <span>Қосылды: ${g7Installed.length} / ${g7Slots.length}</span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div class="p-6 rounded-3xl bg-slate-950 border-2 border-dashed border-cyan-400/50 text-center space-y-3 min-h-[220px] flex flex-col justify-center">
+          <div class="text-4xl">🖥️⚙️</div>
+          <div class="font-cyber text-sm font-bold text-cyan-300">ЖҮЙЕЛІК БЛОК (SYSTEM UNIT)</div>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            ${g7Installed.length === 0 ? '<span class="text-xs opacity-60">Оң жақтағы құрылғыларды басып қосыңыз</span>' :
+              g7Installed.map(id => `<span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs font-bold">✅ ${g7Slots.find(s => s.id === id).label.split(' ')[0]} ${g7Slots.find(s => s.id === id).label.split(' ')[1]}</span>`).join('')}
+          </div>
+          ${done ? '<div class="pt-3 text-emerald-400 font-bold text-sm">🎉 Компьютер толық жиналды және іске қосылды!</div>' : ''}
+        </div>
+
+        <div class="space-y-2.5">
+          ${g7Slots.map(s => `
+            <button onclick="installPart('${s.id}')" ${g7Installed.includes(s.id) ? 'disabled' : ''} class="w-full p-3.5 rounded-xl border text-left text-sm font-bold transition ${
+              g7Installed.includes(s.id) ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-300 opacity-60' : 'bg-slate-900 hover:bg-purple-500/20 border-slate-700 hover:border-purple-400'
+            }">
+              ${g7Installed.includes(s.id) ? '🔌 Қосылды: ' : '➕ Қосу: '} ${s.label}
+            </button>`).join('')}
+          ${done ? '<button onclick="g7Installed=[]; renderGame7()" class="neon-btn w-full py-3 rounded-xl text-sm mt-2">🔄 Қайта құрастыру</button>' : ''}
+        </div>
+      </div>
+    </div>`;
+}
+function installPart(id) {
+  if (!g7Installed.includes(id)) {
+    g7Installed.push(id);
+    playSuccess();
+    renderGame7();
+  }
+}
+
+/* GAME 8: IT миллионер (Multi-level Escalating Game) */
+let g8Level = 0;
+const g8Levels = [
+  { prize: '100 000 ₸', q: 'Компьютер ақпаратты қандай цифрлар көмегімен өңдейді?', opts: ['0 және 1', '1 және 2', '5 және 10', 'A және B'], ans: 0 },
+  { prize: '500 000 ₸', q: 'Төмендегілердің қайсысы тек ақпаратты ШЫҒАРУ құрылғысы?', opts: ['Сканер', 'Микрофон', 'Плоттер', 'Веб-камера'], ans: 2 },
+  { prize: '1 000 000 ₸', q: 'Бір мезгілде әрі енгізу, әрі шығару қызметін атқаратын құрылғы қайсы?', opts: ['Сенсорлық экран', 'Пернетақта', 'Колонка', 'Принтер'], ans: 0 },
+  { prize: '5 000 000 ₸ (IT МИЛЛИОНЕР!)', q: 'Қағаздағы мәтінді танып, өңделетін электрондық мәтінге айналдыратын сканер технологиясы қалай аталады?', opts: ['RGB', 'OCR', 'USB', 'LED'], ans: 1 }
+];
+function renderGame8() {
+  if (g8Level >= g8Levels.length) {
+    completeGameReward('g8', '5 000 000 ₸');
+    document.getElementById('game-arena').innerHTML = `
+      <div class="text-center space-y-4 py-8">
+        <div class="text-6xl">👑💰</div>
+        <h3 class="font-cyber text-2xl sm:text-3xl font-black text-amber-300">СЕН — IT МИЛЛИОНЕРСІҢ!</h3>
+        <p class="text-base opacity-90">Барлық 4 деңгейден сүрінбей өтіп, <strong>5 000 000 ₸</strong> виртуалды жүлдені жеңіп алдың!</p>
+        <button onclick="g8Level=0; renderGame8()" class="neon-btn px-6 py-3 rounded-xl text-sm">🔄 Қайта ойнау</button>
+      </div>`;
+    return;
+  }
+  const cur = g8Levels[g8Level];
+  document.getElementById('game-arena').innerHTML = `
+    <div class="max-w-2xl mx-auto space-y-5 py-3">
+      <div class="flex justify-between items-center">
+        <span class="text-xs font-bold text-amber-400">8️⃣ IT МИЛЛИОНЕР • Деңгей ${g8Level + 1}/4</span>
+        <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-bold">Жүлде: ${cur.prize}</span>
+      </div>
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-indigo-950 to-purple-950 border border-amber-400/50 text-base sm:text-lg font-bold text-center">
+        ${cur.q}
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        ${cur.opts.map((o, i) => `<button onclick="checkGame8(${i})" class="p-4 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 text-left font-bold text-sm transition"><span class="text-amber-400 mr-2">${['A','B','C','D'][i]}:</span>${o}</button>`).join('')}
+      </div>
+      <div id="g8-fb" class="text-center text-sm font-bold min-h-[24px]"></div>
+    </div>`;
+}
+function checkGame8(i) {
+  const cur = g8Levels[g8Level];
+  const fb = document.getElementById('g8-fb');
+  if (i === cur.ans) {
+    playSuccess();
+    fb.innerHTML = `<span class="text-emerald-400">✅ Дұрыс! ${cur.prize} бағындырылды!</span>`;
+    setTimeout(() => { g8Level++; renderGame8(); }, 1000);
+  } else {
+    playError();
+    fb.innerHTML = `<span class="text-rose-400">❌ Ойын аяқталды! Дұрыс жауап: ${cur.opts[cur.ans]}. Қайта бастап көр!</span>`;
+    setTimeout(() => { g8Level = 0; renderGame8(); }, 1800);
+  }
+}
+
+/* ============================================================================
+   6. 15-QUESTION COMPREHENSIVE TEST WITH EXPLANATIONS & SCORE PERCENTAGE
+   ============================================================================ */
+const QUIZ_QUESTIONS = [
+  { q: '1. Ақпаратты компьютерге енгізу құрылғыларының негізгі қызметі қандай?', opts: ['Ақпаратты қағазға басу', 'Ақпаратты адамнан компьютерге жіберу', 'Дыбысты күшейту', 'Электр қуатын үнемдеу'], ans: 1, exp: 'Енгізу құрылғылары сыртқы ортадан немесе адамнан алынған деректерді компьютер жадына жібереді.' },
+  { q: '2. Төмендегілердің қайсысы ақпаратты ШЫҒАРУ құрылғысына жатады?', opts: ['Пернетақта', 'Сканер', 'Монитор', 'Микрофон'], ans: 2, exp: 'Монитор компьютерде өңделген бейне мен мәтінді экранға шығарып көрсетеді.' },
+  { q: '3. Компьютер барлық ақпаратты қандай түрде өңдейді?', opts: ['Ондық бөлшек түрінде', 'Екілік код (0 және 1) түрінде', 'Морзе әліппесімен', 'Тек сурет түрінде'], ans: 1, exp: 'Процессор барлық деректерді 0 және 1 цифрларынан тұратын екілік кодпен өңдейді.' },
+  { q: '4. Қағаздағы фотосуретті немесе құжатты компьютерге электрондық түрде енгізетін құрылғы:', opts: ['Принтер', 'Плоттер', 'Сканер', 'Проектор'], ans: 2, exp: 'Сканер қағаздағы кескінді оптикалық түрде оқып, цифрлық файлға айналдырады.' },
+  { q: '5. Үлкен форматтағы (A1, A0) инженерлік сызбалар мен баннерлерді басып шығаратын құрылғы қалай аталады?', opts: ['Плоттер', 'Джойстик', 'Веб-камера', 'Штрих-код сканері'], ans: 0, exp: 'Плоттер (сызбашы) үлкен форматты сызбаларды жоғары дәлдікпен басады.' },
+  { q: '6. Супермаркет кассасында тауардың бағасын лезде анықтау үшін қандай енгізу құрылғысы қолданылады?', opts: ['Графикалық планшет', 'Штрих-код сканері', 'Құлаққап', 'Проектор'], ans: 1, exp: 'Штрих-код сканері тауардағы жолақ кодты оқып, деректер базасынан тауарды табады.' },
+  { q: '7. Адам дауысы мен әуенді компьютерге енгізу құрылғысы:', opts: ['Колонка', 'Микрофон', 'Құлаққап', 'Монитор'], ans: 1, exp: 'Микрофон дыбыс толқындарын қабылдап, цифрлық сигналға түрлендіреді.' },
+  { q: '8. Стилус (арнайы қалам) арқылы қолмен сурет салуға арналған құрылғы:', opts: ['Графикалық планшет', 'Тінтуір', 'Принтер', 'Сканер'], ans: 0, exp: 'Графикалық планшет суретшілер мен дизайнерлерге қаламмен дәл сурет салуға мүмкіндік береді.' },
+  { q: '9. Қай құрылғы бір мезгілде әрі енгізу, әрі шығару қызметін атқара алады?', opts: ['Сенсорлық экран', 'Пернетақта', 'Колонка', 'Микрофон'], ans: 0, exp: 'Сенсорлық экран кескінді көрсетеді (шығару) және саусақ тиюін қабылдайды (енгізу).' },
+  { q: '10. Сыныптағы үлкен қабырғаға немесе тақтаға презентацияны үлкейтіп көрсететін құрылғы:', opts: ['Сканер', 'Проектор', 'Тінтуір', 'Микрофон'], ans: 1, exp: 'Проектор шағын кескінді линзалар арқылы үлкейтіп экранға түсіреді.' },
+  { q: '11. Ақпараттың компьютерде өту жолының дұрыс ретін көрсетіңіз:', opts: ['Шығару ➔ Өңдеу ➔ Енгізу', 'Енгізу ➔ Өңдеу ➔ Шығару', 'Өңдеу ➔ Шығару ➔ Енгізу', 'Сақтау ➔ Енгізу ➔ Өңдеу'], ans: 1, exp: 'Алдымен ақпарат енгізіледі, содан кейін процессорда өңделіп, шығару құрылғысына беріледі.' },
+  { q: '12. Төмендегі құрылғылардың қайсысы ЕНГІЗУ тобына жатпайды?', opts: ['Джойстик', 'Веб-камера', 'Құлаққап', 'Пернетақта'], ans: 2, exp: 'Құлаққап дыбысты сыртқа шығарады, сондықтан ол шығару құрылғысы.' },
+  { q: '13. Ұшқыштарды даярлайтын авиатренажерлер мен ойындарда басқару үшін не қолданылады?', opts: ['Джойстик', 'Принтер', 'Плоттер', 'Сканер'], ans: 0, exp: 'Джойстик кеңістіктегі бағыт пен бұрышты дәл басқаруға арналған.' },
+  { q: '14. Электрондық құжатты қағаз бетіне басып шығаратын құрылғы:', opts: ['Монитор', 'Принтер', 'Веб-камера', 'Штрих-код сканері'], ans: 1, exp: 'Принтер цифрлық құжатты қағазға басып шығарады.' },
+  { q: '15. Айналадағы адамдарға кедергі келтірмей дыбыс тыңдауға арналған шығару құрылғысы:', opts: ['Колонка', 'Микрофон', 'Құлаққап', 'Сканер'], ans: 2, exp: 'Құлаққап дыбысты тікелей пайдаланушының құлағына жеткізеді.' }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswersLog = [];
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  document.getElementById('quiz-counter').textContent = `${Math.min(quizIndex + 1, QUIZ_QUESTIONS.length)} / ${QUIZ_QUESTIONS.length}`;
+
+  if (quizIndex >= QUIZ_QUESTIONS.length) {
+    const pct = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+    userState.quizTaken = true;
+    if (quizScore > userState.quizBestScore) userState.quizBestScore = quizScore;
+    addPoints(quizScore * 10, 'Қорытынды тест аяқталды!');
+
+    container.innerHTML = `
+      <div class="text-center space-y-5 py-6">
+        <div class="text-6xl">${pct >= 80 ? '🏆' : pct >= 50 ? '👏' : '📚'}</div>
+        <h3 class="font-cyber text-2xl sm:text-3xl font-black text-cyan-300">ТЕСТ НӘТИЖЕСІ</h3>
+        <div class="inline-flex items-center gap-6 px-8 py-4 rounded-2xl bg-slate-900 border border-cyan-400/40">
+          <div>
+            <span class="block text-xs opacity-70">Дұрыс жауап</span>
+            <strong class="text-2xl text-emerald-400">${quizScore} / ${QUIZ_QUESTIONS.length}</strong>
+          </div>
+          <div class="h-10 w-px bg-slate-700"></div>
+          <div>
+            <span class="block text-xs opacity-70">Көрсеткіш</span>
+            <strong class="text-2xl text-purple-400">${pct}%</strong>
+          </div>
+        </div>
+        <p class="text-sm opacity-85 max-w-md mx-auto">
+          ${pct >= 80 ? 'Керемет нәтиже! Сен ақпаратты енгізу және шығару құрылғыларын өте жақсы меңгердің!' : 'Жақсы талпыныс! Қате жіберген сұрақтарды төменнен қарап, қайта тапсырып көр.'}
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="quizIndex=0; quizScore=0; quizAnswersLog=[]; renderQuiz()" class="neon-btn px-6 py-3 rounded-xl text-sm">🔄 Тестті қайта тапсыру</button>
+          <a href="#certificate-section" class="px-6 py-3 rounded-xl bg-purple-600/30 border border-purple-400 text-purple-200 text-sm font-bold">🏆 Сертификат алу</a>
+        </div>
+
+        <!-- Detailed Review of All 15 Answers -->
+        <div class="text-left mt-8 space-y-3 max-h-96 overflow-y-auto pr-2">
+          <h4 class="font-bold text-cyan-300 text-sm uppercase">📋 Барлық жауаптарға шолу:</h4>
+          ${quizAnswersLog.map((item, idx) => `
+            <div class="p-3.5 rounded-xl border text-xs ${item.isCorrect ? 'bg-emerald-950/30 border-emerald-500/40' : 'bg-rose-950/30 border-rose-500/40'}">
+              <div class="font-bold">${QUIZ_QUESTIONS[idx].q}</div>
+              <div class="mt-1">Сенің жауабың: <strong>${item.chosenText}</strong> ${item.isCorrect ? '✅' : `❌ (Дұрыс жауап: <strong>${item.correctText}</strong>)`}</div>
+              <div class="opacity-80 mt-1">💡 ${QUIZ_QUESTIONS[idx].exp}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+
+  const item = QUIZ_QUESTIONS[quizIndex];
+  container.innerHTML = `
+    <div class="space-y-6">
+      <h3 class="text-lg sm:text-xl font-bold leading-relaxed">${item.q}</h3>
+      <div class="grid sm:grid-cols-2 gap-3.5" id="quiz-options">
+        ${item.opts.map((opt, idx) => `
+          <button onclick="answerQuiz(${idx})" class="quiz-opt-btn p-4 rounded-2xl bg-slate-900/85 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400 text-left text-sm font-semibold transition flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold text-cyan-300 shrink-0">${['A','B','C','D'][idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="quiz-explanation" class="hidden p-4 rounded-2xl border text-sm leading-relaxed"></div>
+      <div class="text-right">
+        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden neon-btn px-6 py-3 rounded-xl text-sm">Келесі сұрақ →</button>
+      </div>
+    </div>`;
+}
+
+function answerQuiz(chosenIdx) {
+  const item = QUIZ_QUESTIONS[quizIndex];
+  const buttons = document.querySelectorAll('.quiz-opt-btn');
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === item.ans) btn.classList.add('bg-emerald-500/30', 'border-emerald-400', 'text-emerald-200');
+    else if (idx === chosenIdx) btn.classList.add('bg-rose-500/30', 'border-rose-400', 'text-rose-200');
+  });
+
+  const isCorrect = chosenIdx === item.ans;
+  if (isCorrect) { quizScore++; playSuccess(); } else { playError(); }
+
+  quizAnswersLog.push({
+    isCorrect,
+    chosenText: item.opts[chosenIdx],
+    correctText: item.opts[item.ans]
+  });
+
+  const expBox = document.getElementById('quiz-explanation');
+  expBox.classList.remove('hidden');
+  expBox.className = `p-4 rounded-2xl border text-sm leading-relaxed ${isCorrect ? 'bg-emerald-950/50 border-emerald-400/50 text-emerald-200' : 'bg-rose-950/50 border-rose-400/50 text-rose-200'}`;
+  expBox.innerHTML = `<strong>${isCorrect ? '✅ Дұрыс жауап!' : `❌ Қате жауап! Дұрыс нұсқа: ${item.opts[item.ans]}`}</strong><br/>💡 ${item.exp}`;
+
+  document.getElementById('quiz-next-btn').classList.remove('hidden');
+}
+
+function nextQuizQuestion() {
+  quizIndex++;
+  renderQuiz();
+}
+
+/* ============================================================================
+   7. REAL DYNAMIC QR-CODE GENERATOR (USES ACTUAL DEPLOYED URL)
+   ============================================================================ */
+function initLiveQRCode() {
+  const currentUrl = window.location.href;
+  const urlTextEl = document.getElementById('live-url-text');
+  const statusNote = document.getElementById('qr-status-note');
+  urlTextEl.textContent = currentUrl;
+
+  if (currentUrl.startsWith('file://') || currentUrl.includes('localhost') || currentUrl.includes('127.0.0.1')) {
+    statusNote.classList.remove('hidden');
+    statusNote.textContent = 'ℹ️ Ескерту: Сайт қазір жергілікті (локальды) режимде ашылған. Басқа телефоннан ашу үшін сайтты интернетке жариялаңыз — QR-код жарияланған сілтемені автоматты түрде ашады.';
+  }
+
+  // Generate QR codes from exact current URL
+  new QRCode(document.getElementById('main-qrcode'), {
+    text: currentUrl,
+    width: 190,
+    height: 190,
+    colorDark: '#060918',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  new QRCode(document.getElementById('hero-qr-mini'), {
+    text: currentUrl,
+    width: 68,
+    height: 68,
+    colorDark: '#060918',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  new QRCode(document.getElementById('modal-qrcode'), {
+    text: currentUrl,
+    width: 240,
+    height: 240,
+    colorDark: '#060918',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+function openQrModal() { playClick(); document.getElementById('qr-modal').classList.remove('hidden'); }
+function closeQrModal() { document.getElementById('qr-modal').classList.add('hidden'); }
+
+function copyLiveUrl() {
+  navigator.clipboard.writeText(window.location.href);
+  showToast('📋 Сілтеме алмасу буферіне көшірілді!');
+}
+
+function downloadQrPng() {
+  const canvas = document.querySelector('#main-qrcode canvas');
+  if (!canvas) { showToast('QR-код дайындалуда...'); return; }
+  const link = document.createElement('a');
+  link.download = 'IT-WORLD-QR-CODE.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('💾 QR-код PNG форматында сақталды!');
+}
+
+/* ============================================================================
+   8. AI ASSISTANT "IT BOT" (REAL GEMINI API + HONEST DEMO MODE FALLBACK)
+   ============================================================================ */
+let customGeminiKey = '';
+let chatHistory = [];
+
+function toggleBot(forceOpen = null) {
+  const win = document.getElementById('it-bot-window');
+  if (forceOpen === true) win.classList.remove('hidden');
+  else if (forceOpen === false) win.classList.add('hidden');
+  else win.classList.toggle('hidden');
+  updateBotModeLabel();
+}
+
+function toggleApiSettings() {
+  document.getElementById('bot-api-drawer').classList.toggle('hidden');
+}
+
+function saveApiKey() {
+  const val = document.getElementById('gemini-api-key-input').value.trim();
+  customGeminiKey = val;
+  document.getElementById('bot-api-drawer').classList.add('hidden');
+  updateBotModeLabel();
+  showToast(val ? '✅ Gemini API кілті қосылды!' : 'ℹ️ Демо режимі белсенді');
+}
+
+function updateBotModeLabel() {
+  const label = document.getElementById('bot-mode-label');
+  if (customGeminiKey) {
+    label.innerHTML = '<span class="text-emerald-400 font-bold">● Нақты Gemini AI API қосулы</span>';
+  } else {
+    label.innerHTML = '<span class="text-amber-300 font-semibold">● Демо режимі (Кіріктірілген білім қоры)</span>';
+  }
+}
+
+function sendQuickPrompt(text) {
+  document.getElementById('bot-input').value = text;
+  handleBotSubmit(new Event('submit'));
+}
+
+async function handleBotSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById('bot-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  appendBotMessage('user', text);
+  input.value = '';
+  chatHistory.push({ role: 'user', text });
+
+  const typingId = appendBotMessage('bot', '⏳ IT BOT ойлануда...');
+
+  if (customGeminiKey) {
+    try {
+      const systemPrompt = "Сен 'IT WORLD — КОМПЬЮТЕР ӘЛЕМІ' сайтының мейірімді әрі білімді жасанды интеллект мұғалімісің. Атың — IT BOT. Оқушыларға 'Ақпаратты енгізу және шығару құрылғылары' тақырыбын қазақ тілінде, қарапайым, қызықты, нақты өмірлік мысалдармен түсіндір. Қажет болса тест сұрақтарын құрастыр және қате жауаптарды түсіндір.";
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(customGeminiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            { role: 'user', parts: [{ text: systemPrompt + "
+
+Оқушы сұрағы: " + text }] }
+          ]
+        })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (reply) {
+        updateBotMessage(typingId, formatBotMarkdown(reply));
+        return;
+      } else {
+        updateBotMessage(typingId, '⚠️ API жауап бермеді. Кілт дұрыстығын тексеріңіз. Төменде Демо режимінің жауабы берілді:<br/><br/>' + getDemoBotReply(text));
+        return;
+      }
+    } catch (err) {
+      updateBotMessage(typingId, '⚠️ Желі қатесі. Демо режимі арқылы жауап беремін:<br/><br/>' + getDemoBotReply(text));
+      return;
+    }
+  }
+
+  // Honest Demo Mode (Built-in Curriculum Knowledge Engine)
+  setTimeout(() => {
+    const demoReply = `<div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-1">[Демо режимі • Нақты API үшін ⚙️ басыңыз]</div>` + getDemoBotReply(text);
+    updateBotMessage(typingId, demoReply);
+  }, 450);
+}
+
+function getDemoBotReply(q) {
+  const lower = q.toLowerCase();
+  if (lower.includes('енгізу')) {
+    return '<strong>📥 Ақпаратты енгізу құрылғылары</strong> — адамнан немесе сыртқы ортадан мәліметтерді компьютердің жадына жіберетін құрылғылар.<br/>• <strong>Мысалдар:</strong> пернетақта, тінтуір, микрофон, веб-камера, сканер, джойстик.<br/>• <strong>Өмірде:</strong> Сен пернетақтамен хабарлама жазғанда, ол компьютерге енеді. Қай құрылғы туралы толығырақ білгің келеді?';
+  }
+  if (lower.includes('принтер') && lower.includes('сканер')) {
+    return '<strong>🖨️ Принтер мен 📠 Сканердің айырмашылығы:</strong><br/>• <strong>Сканер (Енгізу):</strong> Қағаздағы суретті немесе мәтінді <em>компьютердің ішіне</em> көшіреді.<br/>• <strong>Принтер (Шығару):</strong> Компьютер ішіндегі файлды <em>қағаз бетіне</em> басып шығарады.<br/>Яғни екеуі бір-біріне қарама-қарсы қызмет атқарады!';
+  }
+  if (lower.includes('монитор')) {
+    return '<strong>🖥️ Монитор</strong> — компьютер өңдеген ақпаратты (мәтін, сурет, видео) экран бетіне шығарып көрсететін негізгі <strong>шығару құрылғысы</strong>. Онсыз біз компьютерде не болып жатқанын көре алмас едік.';
+  }
+  if (lower.includes('микрофон')) {
+    return '<strong>🎤 Микрофон</strong> дыбыс толқындарын қабылдап, ішіндегі мембрананың тербелісі арқылы оны цифрлық сигналға айналдырады да, компьютерге енгізеді. Мысалы: онлайн сабақта сөйлеу немесе ән жазу.';
+  }
+  if (lower.includes('тест')) {
+    return '<strong>📝 Мини-тест (Өзіңді тексер!):</strong><br/>1) Сканер қай топқа жатады? (A: Енгізу / B: Шығару)<br/>2) Үлкен сызбаларды басатын құрылғы? (A: Плоттер / B: Тінтуір)<br/>3) Монитор не істейді? (A: Дыбыс жазады / B: Кескін шығарады)<br/><em>Жауаптарыңды жаз, мен тексеріп беремін!</em>';
+  }
+  if (lower.includes('оңай') || lower.includes('түсіндір')) {
+    return '<strong>💡 Ең оңай ереже:</strong><br/>• Егер ақпарат <strong>компьютердің ішіне кірсе</strong> (басу, сөйлеу, суретке түсіру) — бұл <strong>ЕНГІЗУ</strong>.<br/>• Егер ақпарат <strong>компьютерден сыртқа шықса</strong> (экраннан көру, дыбыс есту, қағазға басу) — бұл <strong>ШЫҒАРУ</strong>!';
+  }
+  return 'Керемет сұрақ! «Ақпаратты енгізу және шығару құрылғылары» тақырыбы бойынша нақты бір құрылғыны (мысалы: <em>плоттер, веб-камера, принтер, штрих-код сканері</em>) атап сұрасаң немесе «тест құрастыр» десең, қуана көмектесемін! 🚀';
+}
+
+function formatBotMarkdown(txt) {
+  return txt.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/
+/g, '<br/>');
+}
+
+function appendBotMessage(sender, html) {
+  const box = document.getElementById('bot-messages');
+  const id = 'msg-' + Date.now() + Math.random().toString(16).slice(2);
+  const div = document.createElement('div');
+  div.id = id;
+  if (sender === 'user') {
+    div.className = 'p-3 rounded-2xl rounded-tr-none bg-cyan-500/20 border border-cyan-400/40 text-cyan-100 ml-8 leading-relaxed';
+  } else {
+    div.className = 'p-3 rounded-2xl rounded-tl-none bg-slate-900 border border-purple-500/30 text-slate-100 mr-4 leading-relaxed';
+  }
+  div.innerHTML = html;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return id;
+}
+
+function updateBotMessage(id, html) {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = html;
+  const box = document.getElementById('bot-messages');
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ============================================================================
+   9. CERTIFICATE GENERATOR
+   ============================================================================ */
+function generateCertificate() {
+  const name = document.getElementById('student-name-input').value.trim();
+  if (!name) {
+    showToast('⚠️ Алдымен оқушының аты-жөнін енгізіңіз!');
+    return;
+  }
+  if (userState.points < 150) {
+    showToast(`⚠️ Сертификат алу үшін 150 ұпай қажет (қазір: ${userState.points} ұпай).`);
+    return;
+  }
+  const rank = getRankInfo(userState.points);
+  document.getElementById('cert-student-name').textContent = name.toUpperCase();
+  document.getElementById('cert-score').textContent = `${userState.points} ұпай`;
+  document.getElementById('cert-rank').textContent = rank.short;
+  document.getElementById('cert-date').textContent = new Date().toLocaleDateString('kk-KZ');
+  playSuccess();
+  showToast('🎉 Жеке сертификатыңыз сәтті жасалды!');
+}
+
+/* ============================================================================
+   10. ANIMATED PARTICLE BACKGROUND & SCROLL REVEAL
+   ============================================================================ */
+function initBackgroundCanvas() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const particles = Array.from({ length: 45 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.6,
+    vy: (Math.random() - 0.5) * 0.6,
+    r: Math.random() * 2 + 1
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(0, 245, 212, 0.45)';
+    particles.forEach((p, i) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < 130) {
+          ctx.strokeStyle = `rgba(59, 130, 246, ${0.15 * (1 - dist / 130)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function initScrollReveal() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+/* BOOTSTRAP ALL SYSTEMS ON LOAD */
+window.addEventListener('DOMContentLoaded', () => {
+  initBackgroundCanvas();
+  initScrollReveal();
+  renderDeviceCards();
+  updateTopicButtons();
+  updateGamificationUI();
+  selectGame(1);
+  renderQuiz();
+  initLiveQRCode();
+  updateBotModeLabel();
+});
+</script>
+</body>
+</html>
